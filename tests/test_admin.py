@@ -157,3 +157,39 @@ def test_admin_search_preserves_query_in_input(client, auth_app):
     assert response.status_code == 200
     # Verificamos que el HTML renderizado contenga el valor inyectado en el input
     assert b'value="juguete"' in response.data
+
+def test_admin_edit_user_preserves_password_if_blank(client, auth_app):
+    """Verifica que editar un usuario sin enviar contraseña no altere su seguridad."""
+    token = csrf(client)
+
+    # 1. Sesión de administrador (uid=1)
+    auth_app[1][1]['role'] = 'admin'
+    with client.session_transaction() as session:
+        session['uid'] = 1
+
+    # 2. Inyectamos a un usuario cualquiera (uid=4) con un hash simulado
+    auth_app[1][4] = {
+        'id': 4, 'name': 'Sujeto', 'email': 'sujeto@demo.invalid',
+        'role': 'buyer', 'active': True, 'password_hash': 'viejo-hash-secreto'
+    }
+
+    # 3. El admin edita solo el nombre, dejando el password vacío
+    response = client.post('/admin/users/4/edit', data={
+        'csrf': token,
+        'name': 'Sujeto Editado',
+        'email': 'sujeto@demo.invalid',
+        'role': 'buyer',
+        'password': ''
+    })
+
+    # Debe redirigir con éxito
+    assert response.status_code == 302
+
+    # 4. Revisamos las órdenes de escritura interceptadas (auth_app[2])
+    writes = auth_app[2]
+
+    # Verificamos que se ordenó actualizar los datos básicos
+    assert any('UPDATE users SET name=%s,email=%s,role=%s' in sql[0] for sql in writes)
+
+    # Verificamos que NINGUNA orden de escritura intentó tocar el password_hash
+    assert not any('password_hash' in sql[0] for sql in writes)
