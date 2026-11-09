@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    image: mercado_lab:latest
+    container_name: mercado_lab_app
+    ports:
+      - "8000:8000"
+    environment:
+      - SECRET_KEY=6qWKFuVQ7ZrPeYa8HrDGSzAdQjcjextNK
+      - COOKIE_SECURE=0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
