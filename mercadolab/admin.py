@@ -25,7 +25,7 @@ def user_edit(uid=None):
         abort(404)
     if request.method == 'POST':
         name, email, role = text_field('name', 100), text_field('email', 190).lower(), request.form.get('role')
-        if role not in ('buyer', 'seller', 'admin') or '@' not in email:
+        if role not in ('buyer', 'seller', 'admin') or '@' not in email or '.' not in email.split('@')[-1]:
             raise ValueError('Correo o rol inválido.')
         if uid == g.user['id'] and role != 'admin':
             raise ValueError('No puedes quitar tu propio rol administrador.')

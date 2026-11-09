@@ -122,3 +122,25 @@ def test_admin_logical_delete_cascades_to_products(client, auth_app, monkeypatch
     writes = auth_app[2]
     assert any('UPDATE users SET active=FALSE' in sql[0] for sql in writes)
     assert any('UPDATE products SET active=FALSE' in sql[0] for sql in writes)
+
+
+def test_admin_rejects_invalid_email_format(client, auth_app):
+    """Verifica que el admin no pueda crear cuentas con correos sin dominio."""
+    token = csrf(client)
+    
+    auth_app[1][1]['role'] = 'admin'
+    with client.session_transaction() as session:
+        session['uid'] = 1
+
+    # Intentamos crear un usuario con un correo sin punto en el dominio
+    response = client.post('/admin/users/new', data={
+        'csrf': token,
+        'name': 'Correo Malo',
+        'email': 'invalido@localhost',
+        'role': 'buyer',
+        'password': 'password-demo-123'
+    })
+    
+    # Verificamos que el sistema lo rechace con un error 400
+    assert response.status_code == 400
+    assert b'Correo o rol inv' in response.data
