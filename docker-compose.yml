@@ -8,6 +8,13 @@ services:
     environment:
       - SECRET_KEY=6qWKFuVQ7ZrPeYa8HrDGSzAdQjcjextNK
       - COOKIE_SECURE=0
+      - PGHOST=db
+      - PGPORT=5432
+      - PGUSER=mercadolab
+      - PGPASSWORD=Yw3B#@kbt+5UQjZm
+      - PGDATABASE=mydb
+    depends_on:
+      - db
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/"]
@@ -15,3 +22,13 @@ services:
       timeout: 10s
       retries: 3
       start_period: 60s
+  db:
+    image: postgres:latest
+    container_name: postgres_db
+    environment:
+      - POSTGRES_USER=mercadolab
+      - POSTGRES_PASSWORD=Yw3B#@kbt+5UQjZm
+      - POSTGRES_DB=mydb
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d
+    restart: unless-stopped
