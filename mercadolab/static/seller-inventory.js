@@ -2,6 +2,25 @@
   'use strict';
   const inventory = document.querySelector('[data-inventory]');
   if (!inventory) return;
+  const dialog = inventory.querySelector('[data-delete-dialog]');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const form = dialog.querySelector('[data-delete-form]');
+    let trigger;
+    inventory.querySelectorAll('[data-delete-open]').forEach((button) => {
+      const row = button.closest('[data-inventory-row]');
+      const fallback = row.querySelector('[data-delete-fallback]');
+      button.hidden = false;
+      fallback.hidden = true;
+      button.addEventListener('click', () => {
+        trigger = button;
+        form.action = fallback.querySelector('form').action;
+        dialog.querySelector('[data-delete-name]').textContent = row.querySelector('[data-product-name]').textContent;
+        dialog.showModal();
+      });
+    });
+    dialog.querySelector('[data-delete-cancel]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => { if (trigger) trigger.focus(); });
+  }
   const controls = inventory.querySelector('[data-inventory-controls]');
   if (!controls) return;
   const search = inventory.querySelector('#inventory-search');

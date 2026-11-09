@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}{{ 'Editar' if product else 'Crear' }} producto · MercadoLab{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='product_form.css') }}">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='product_form.css') }}"><script src="{{ url_for('static', filename='product_form.js') }}" defer></script>{% endblock %}
 {% block content %}
 <section class="product-editor" aria-labelledby="product-heading">
   <div class="product-editor-fields">
@@ -33,7 +33,8 @@
       <div class="product-image-picker">
         <label for="image">Arrastra o selecciona una imagen</label>
         <p class="field-help" id="image-help">PNG, JPEG o WEBP · máximo 3 MB · 16 MP. Se guarda con nombre generado por el servidor.</p>
-        <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="image-help">
+        <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="image-help image-error">
+        <p class="image-format-error" id="image-error" role="alert" hidden>Formato no permitido. Usa PNG, JPEG o WEBP.</p>
       </div>
       <div class="product-form-actions">
         <button type="submit">Guardar producto</button>

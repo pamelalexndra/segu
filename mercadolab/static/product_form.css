@@ -23,3 +23,6 @@
 .product-editor-preview img { width:100%; max-height:300px; aspect-ratio:1.9; object-fit:contain; border-radius:6px; }
 .product-editor-preview p { margin:12px 0 0; color:#58627a; font-size:12px; }
 @media(max-width:600px) { .product-editor { grid-template-columns:minmax(0,1fr); gap:20px; } .product-editor h1 { font-size:30px; } .product-editor-preview { max-width:360px; width:100%; } }
+.product-editor [hidden]{display:none!important}
+.product-editor .image-format-error{margin:12px 0 0;padding:12px 14px;border:1px solid #c32020;border-radius:6px;background:#fff;color:#b51d16;font-size:14px;font-weight:700;text-align:left}
+.product-editor #image[aria-invalid="true"]{border-color:#c32020}
