@@ -84,3 +84,41 @@ def test_admin_cannot_demote_active_seller(client, auth_app, monkeypatch):
     # 5. Verificamos que la plataforma bloquee el cambio con un error 400
     assert response.status_code == 400
     assert b'Reasigna o elimina sus productos antes' in response.data
+
+def test_admin_logical_delete_cascades_to_products(client, auth_app, monkeypatch):
+    """Verifica que al eliminar un usuario, la baja sea lógica y oculte sus productos."""
+    import mercadolab.admin as admin
+    token = csrf(client)
+    
+    # 1. Sesión de administrador (uid=1)
+    auth_app[1][1]['role'] = 'admin'
+    with client.session_transaction() as session:
+        session['uid'] = 1
+        
+    # 2. Inyectamos a la víctima (uid=3)
+    auth_app[1][3] = {
+        'id': 3, 'name': 'Víctima', 'email': 'baja@demo.invalid', 
+        'role': 'buyer', 'active': True, 'password_hash': 'hash'
+    }
+    
+    # 3. Engañamos a la consulta de validación inicial para que confirme que el usuario existe
+    original_query = admin.query
+    def mock_query(sql, args=(), one=False):
+        if 'SELECT id FROM users WHERE id' in sql:
+            return {'id': 3}
+        return original_query(sql, args, one)
+    monkeypatch.setattr(admin, 'query', mock_query)
+
+    # 4. Disparamos la eliminación confirmada
+    response = client.post('/admin/users/3/delete', data={
+        'csrf': token,
+        'confirm': 'yes'
+    })
+    
+    # 5. Verificamos que redirija al panel sin errores (302)
+    assert response.status_code == 302
+    
+    # 6. Extraemos las escrituras interceptadas y confirmamos las dos bajas lógicas
+    writes = auth_app[2]
+    assert any('UPDATE users SET active=FALSE' in sql[0] for sql in writes)
+    assert any('UPDATE products SET active=FALSE' in sql[0] for sql in writes)
