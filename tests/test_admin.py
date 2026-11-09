@@ -144,3 +144,16 @@ def test_admin_rejects_invalid_email_format(client, auth_app):
     # Verificamos que el sistema lo rechace con un error 400
     assert response.status_code == 400
     assert b'Correo o rol inv' in response.data
+
+def test_admin_search_preserves_query_in_input(client, auth_app):
+    """Verifica que la barra de búsqueda no se vacíe tras realizar una consulta."""
+    auth_app[1][1]['role'] = 'admin'
+    with client.session_transaction() as session:
+        session['uid'] = 1
+        
+    # Simulamos una búsqueda con el término "juguete"
+    response = client.get('/admin?q=juguete')
+    
+    assert response.status_code == 200
+    # Verificamos que el HTML renderizado contenga el valor inyectado en el input
+    assert b'value="juguete"' in response.data
