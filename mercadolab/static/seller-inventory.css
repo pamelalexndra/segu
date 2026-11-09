@@ -1,0 +1,45 @@
+﻿.seller-inventory{--inventory-ink:#242a40;--inventory-blue:#3548dc;color:var(--inventory-ink);margin:40px 0 56px}
+.seller-inventory [hidden]{display:none!important}
+.seller-inventory .inventory-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px}
+.seller-inventory h1{font-size:clamp(32px,3.3vw,46px);font-weight:700;margin:0 0 8px}
+.seller-inventory .inventory-heading p{margin:0;color:#535d75}
+.seller-inventory .inventory-primary{background:var(--inventory-blue);border-color:var(--inventory-blue);color:white;white-space:nowrap;font-weight:600}
+.seller-inventory .inventory-primary:hover{background:#2635ad}
+.seller-inventory .inventory-controls{display:grid;grid-template-columns:minmax(0,1fr) 220px auto;align-items:end;gap:16px}
+.seller-inventory .inventory-controls label{margin:0;font-size:14px}
+.seller-inventory .inventory-controls input,.seller-inventory .inventory-controls select{margin:6px 0 0;border-color:#8992a7;color:var(--inventory-ink)}
+.seller-inventory .inventory-reset{background:white;color:var(--inventory-ink);border-color:#8992a7;padding:10px 16px}
+.seller-inventory .inventory-count{color:#535d75;font-size:14px;margin:16px 0 12px}
+.seller-inventory .inventory-table-wrap{overflow-x:auto;border:1px solid #deded9;border-radius:10px;background:white}
+.seller-inventory table{table-layout:fixed;min-width:740px}
+.seller-inventory thead th{position:static;background:#eeeee9;color:#535d75;font-weight:600}
+.seller-inventory th,.seller-inventory td{padding:18px 16px;vertical-align:top;border-color:#e5e5e0}
+.seller-inventory thead th:first-child{width:36%}
+.seller-inventory thead th:nth-child(2){width:13%}
+.seller-inventory thead th:nth-child(3){width:9%}
+.seller-inventory thead th:nth-child(4){width:19%}
+.seller-inventory thead th:last-child{width:23%}
+.seller-inventory tbody th{position:static;background:white;font-weight:500}
+.seller-inventory tbody tr:last-child>*{border-bottom:0}
+.seller-inventory .inventory-product{display:flex;align-items:center;gap:14px;color:var(--inventory-ink);text-decoration:none;overflow-wrap:anywhere}
+.seller-inventory .inventory-product:hover span{text-decoration:underline}
+.seller-inventory .inventory-product img{width:56px;height:56px;flex:0 0 56px;object-fit:contain;border-radius:8px;background:#f4f4f0}
+.seller-inventory .inventory-number{font-variant-numeric:tabular-nums;white-space:nowrap}
+.seller-inventory .inventory-badge{display:inline-block;border-radius:30px;padding:4px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.seller-inventory .is-available{background:#e4f2e9;color:#206040}
+.seller-inventory .is-sold-out{background:#f5e9e8;color:#8b3530}
+.seller-inventory .inventory-actions{display:flex;align-items:flex-start;gap:8px 16px;flex-wrap:wrap}
+.seller-inventory .inventory-edit{display:inline-flex;align-items:center;min-height:44px;color:var(--inventory-blue);font-weight:600}
+.seller-inventory summary{min-height:44px;padding:10px 0;color:#983b35}
+.seller-inventory details{min-width:0;overflow-wrap:anywhere}
+.seller-inventory details[open]{flex-basis:100%}
+.seller-inventory details form{padding:12px;background:#fcf5f4;border:1px solid #ecd4d1;border-radius:8px}
+.seller-inventory details label{margin:0;font-size:14px}
+.seller-inventory details button{padding:10px 12px;width:100%}
+.seller-inventory .inventory-empty{text-align:center;padding:48px 24px;background:white;border:1px dashed #b5bac6;border-radius:10px;margin-top:20px}
+.seller-inventory .inventory-empty h2{font:600 24px/1.3 system-ui,sans-serif;margin:0 0 12px}
+.seller-inventory .inventory-empty p{color:#535d75;margin:0 0 16px}
+.seller-inventory :focus-visible{outline:3px solid var(--inventory-blue);outline-offset:3px}
+.seller-inventory .inventory-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:800px){.seller-inventory .inventory-controls{grid-template-columns:minmax(0,1fr) 220px}.seller-inventory .inventory-reset{justify-self:start}.seller-inventory .inventory-heading{align-items:flex-start}}
+@media(max-width:500px){.seller-inventory{margin-top:28px}.seller-inventory .inventory-heading{flex-direction:column;gap:16px}.seller-inventory .inventory-controls{grid-template-columns:minmax(0,1fr)}.seller-inventory .inventory-primary{width:100%;text-align:center}.seller-inventory .inventory-empty{padding:32px 16px}}
