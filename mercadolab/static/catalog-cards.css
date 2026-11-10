@@ -12,7 +12,7 @@
   border: 1px solid #dedbd3;
   border-radius: 14px;
   background: #eeeae2;
-  color: #22283b;
+  color: var(--ink);
   box-shadow: none;
 }
 
@@ -45,7 +45,7 @@
 
 #catalog .catalog-product h3 {
   margin: 10px 0 8px;
-  font: 700 21px/1.15 Georgia, "Times New Roman", serif;
+  font: 700 21px/1.15 var(--font-heading);
   overflow-wrap: anywhere;
 }
 
@@ -54,7 +54,7 @@
 
 #catalog .catalog-product-category {
   margin: 0 0 6px;
-  color: #58627a;
+  color: var(--ink-soft);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -73,7 +73,7 @@
   gap: 5px;
   min-height: 24px;
   margin: auto 0 10px;
-  color: #087e6c;
+  color: var(--success);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
@@ -90,12 +90,12 @@
   padding: 2px 10px;
   border-radius: 6px;
   background: #f7cd60;
-  color: #22283b;
+  color: var(--ink);
 }
 
 #catalog .is-sold-out .catalog-stock-badge {
   background: #dadde5;
-  color: #545d70;
+  color: var(--ink-soft);
 }
 
 #catalog .catalog-product-link {
@@ -103,16 +103,16 @@
   width: 100%;
   min-height: 44px;
   padding: 10px 8px;
-  border: 1px solid #384bed;
+  border: 1px solid var(--forest);
   border-radius: 7px;
-  background: #384bed;
+  background: var(--forest);
   color: #fff;
-  font: 700 14px/1.5 system-ui, sans-serif;
+  font: 700 14px/1.5 var(--font-body);
   text-align: center;
 }
 
-#catalog .catalog-product-link:hover { background: #2939ca; }
-#catalog .catalog-product :focus-visible { outline: 3px solid #2939ca; outline-offset: 3px; }
+#catalog .catalog-product-link:hover { background: var(--forest-hover); }
+#catalog .catalog-product :focus-visible { outline: 3px solid var(--forest-hover); outline-offset: 3px; }
 #catalog .catalog-products > .empty { grid-column: 1 / -1; }
 
 @media (max-width: 1000px) {

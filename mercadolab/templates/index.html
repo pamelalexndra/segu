@@ -1,14 +1,11 @@
 {% extends 'base.html' %}
-{% block body_class %}landing-page{% if not (request.args.get('view') == 'catalog' or request.args.get('q') or request.args.get('category')) %} landing-home{% endif %}{% endblock %}
-{% block primary_links %}<div class="landing-nav-links"><a href="{{ url_for('index', view='catalog') }}#catalog">Catálogo</a><a href="{{ url_for('index', view='catalog') }}#about">Sobre MercadoLab</a><a href="{{ url_for('index', view='catalog') }}#q">Buscar ↗</a></div>{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='catalog-cards.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">{% endblock %}
+{% block body_class %}{% if not (request.args.get('view') == 'catalog' or request.args.get('q') or request.args.get('category')) %}landing-home{% endif %}{% endblock %}
+
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='catalog-cards.css') }}">{% endblock %}
 {% block content %}
 {% if request.args.get('view') == 'catalog' or request.args.get('q') or request.args.get('category') %}
 {% include '_catalog_sections.html' %}
 {% else %}
 {% include '_landing_hero.html' %}
 {% endif %}
-{% endblock %}
-{% block footer %}
-<footer class="landing-footer"><div class="wrap"><div class="landing-footer-top"><div><a class="landing-footer-brand" href="{{ request.script_root }}/">MercadoLab<span>EL GUSTO POR COLECCIONAR</span></a><p>Pequeñas piezas que despiertan grandes historias.</p></div><div class="landing-footer-links"><a href="{{ url_for('index', view='catalog') }}#catalog">Explorar catálogo ↗</a><a href="{{ url_for('index', view='catalog') }}#about">Sobre MercadoLab ↗</a>{% if g.user %}<a href="{{ url_for(g.user.role) }}">Mi espacio ↗</a>{% else %}<a href="{{ url_for('register') }}">Crear una cuenta ↗</a>{% endif %}</div></div><div class="landing-footer-bottom"><span>MercadoLab · Colecciones & hallazgos</span></div></div></footer>
 {% endblock %}
