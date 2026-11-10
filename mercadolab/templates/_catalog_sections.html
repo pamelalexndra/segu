@@ -4,7 +4,12 @@
   {% set selected_category = request.args.get('category', '') %}
   <div class="catalog-layout">
   <aside class="catalog-filter-sidebar" aria-labelledby="catalog-filter-title">
-    <div class="catalog-filter-heading"><h2 id="catalog-filter-title">Filtrar productos</h2></div>
+    <div class="catalog-filter-heading">
+      <h2 id="catalog-filter-title">Filtrar productos</h2>
+      <button class="catalog-filter-toggle" type="button" aria-expanded="true" aria-controls="catalog-filter-form" aria-label="Ocultar filtros">
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+    </div>
     <form id="catalog-filter-form" method="get" action="{{ url_for('index') }}#catalog">
       <input type="hidden" name="view" value="catalog">
       <input type="hidden" name="q" value="{{ search }}">

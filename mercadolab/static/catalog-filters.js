@@ -2,6 +2,18 @@
   'use strict';
   const form = document.getElementById('catalog-filter-form');
   if (!form) return;
+  const sidebar = form.closest('.catalog-filter-sidebar');
+  const filterToggle = sidebar.querySelector('.catalog-filter-toggle');
+  const mobileFilters = window.matchMedia('(max-width: 600px)');
+  const setFilterState = (expanded) => {
+    filterToggle.setAttribute('aria-expanded', String(expanded));
+    filterToggle.setAttribute('aria-label', expanded ? 'Ocultar filtros' : 'Mostrar filtros');
+    sidebar.classList.toggle('is-collapsed', !expanded);
+  };
+  const syncFilterState = () => setFilterState(!mobileFilters.matches);
+  filterToggle.addEventListener('click', () => setFilterState(filterToggle.getAttribute('aria-expanded') !== 'true'));
+  mobileFilters.addEventListener('change', syncFilterState);
+  syncFilterState();
   const minimum = document.getElementById('filter-min-price');
   const maximum = document.getElementById('filter-max-price');
   const priceLimit = 9999;
