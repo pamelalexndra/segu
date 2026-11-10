@@ -43,9 +43,15 @@
     </form>
   </div>
   {% if product %}
-  <aside class="product-editor-preview" aria-label="Imagen actual del producto">
+  <aside class="product-editor-preview" aria-labelledby="preview-product-name">
     <img src="{{ url_for('product_image', pid=product.id) }}" alt="Imagen actual de {{ product.name }}">
-    <p>Imagen actual del producto</p>
+    <h2 id="preview-product-name">{{ product.name }}</h2>
+    {% for seller in sellers if seller.id == product.seller_id %}
+    <p class="preview-seller">Vendido por {{ seller.name }}</p>
+    {% endfor %}
+    <strong class="preview-price">{{ product.price|money }}</strong>
+    <p class="preview-stock {{ 'is-available' if product.stock > 0 else 'is-sold-out' }}"><span aria-hidden="true">●</span> {{ (product.stock ~ ' disponibles') if product.stock > 0 else 'Agotado' }}</p>
+    <a class="button preview-link" href="{{ url_for('product', pid=product.id) }}">Ver producto</a>
   </aside>
   {% endif %}
 </section>

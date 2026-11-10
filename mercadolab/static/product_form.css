@@ -19,9 +19,16 @@
 .product-editor .secondary { border-color:#a4abba; background:transparent; color:#22283b; }
 .product-editor .secondary:hover { background:#e9eaf1; }
 .product-editor :focus-visible { outline:3px solid #3c4eeb; outline-offset:3px; }
-.product-editor-preview { padding:14px; border:1px solid #e2dfd8; border-radius:14px; background:#fff; }
-.product-editor-preview img { width:100%; max-height:300px; aspect-ratio:1.9; object-fit:contain; border-radius:6px; }
-.product-editor-preview p { margin:12px 0 0; color:#58627a; font-size:12px; }
+.product-editor-preview { width:100%; max-width:300px; min-width:0; padding:14px; border:1px solid #e2dfd8; border-radius:12px; background:#fff; }
+.product-editor-preview img { width:100%; aspect-ratio:4/3; object-fit:contain; border-radius:6px; background:#f7cd60; }
+.product-editor-preview h2 { margin:12px 0 8px; color:#22283b; font:700 20px/1.2 Georgia,"Times New Roman",serif; }
+.product-editor-preview .preview-seller { margin:0 0 8px; color:#58627a; font-size:12px; }
+.product-editor-preview .preview-price { display:block; color:#22283b; font-size:22px; line-height:1.3; overflow-wrap:anywhere; }
+.product-editor-preview .preview-stock { margin:12px 0; font-size:12px; font-weight:700; }
+.product-editor-preview .is-available { color:#00856f; }
+.product-editor-preview .is-sold-out { color:#a33434; }
+.product-editor-preview .preview-link { display:block; width:100%; min-height:44px; padding:12px 8px; }
+.product-editor-preview .preview-link:hover { background:#2939ca; }
 @media(max-width:600px) { .product-editor { grid-template-columns:minmax(0,1fr); gap:20px; } .product-editor h1 { font-size:30px; } .product-editor-preview { max-width:360px; width:100%; } }
 .product-editor [hidden]{display:none!important}
 .product-editor .image-format-error{margin:12px 0 0;padding:12px 14px;border:1px solid #c32020;border-radius:6px;background:#fff;color:#b51d16;font-size:14px;font-weight:700;text-align:left}
