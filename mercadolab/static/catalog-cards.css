@@ -1,6 +1,45 @@
-/* Estilos limitados a las tarjetas del catálogo público. */
+/* Estilos limitados al catálogo público. */
+#catalog > .eyebrow {
+  font-size: 13px;
+}
+
+#catalog [hidden] { display: none !important; }
+#catalog .catalog-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (min-width: 1200px) {
+  #catalog .catalog-layout { margin-left: -16px; }
+  /* Extend only the sidebar into the outer margin; keep both grid tracks intact. */
+  #catalog .catalog-filter-sidebar {
+    margin-left: calc(-0.75 * max(0px, (100vw - var(--content-max)) / 2 - 16px));
+  }
+}
+#catalog .catalog-results { min-width: 0; }
+#catalog #catalog-result-count { margin: 0 0 16px; color: var(--ink-soft); font-size: 14px; }
+#catalog .catalog-filter-sidebar { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper); color: var(--ink); }
+#catalog .catalog-filter-heading { display: flex; align-items: center; justify-content: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+#catalog .catalog-filter-sidebar .catalog-filter-heading h2 { margin: 0; font: 700 26px/1.3 var(--font-heading); text-align: center; }
+#catalog .catalog-filter-group { margin: 0; padding: 20px 0; border-bottom: 1px solid var(--line); }
+#catalog .catalog-filter-group h3 { margin: 0; padding: 8px 0; color: var(--forest); font-weight: 700; min-height: 44px; }
+#catalog .catalog-filter-group fieldset { min-width: 0; margin: 8px 0 0; padding: 0; border: 0; }
+#catalog .catalog-filter-group fieldset label { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 4px 0; padding: 8px; border-radius: 8px; overflow-wrap: anywhere; cursor: pointer; }
+#catalog .catalog-filter-group fieldset label:has(input:checked) { background: var(--sage); color: var(--forest); font-weight: 700; }
+#catalog .catalog-filter-group input[type="radio"] { flex: 0 0 20px; width: 20px; height: 20px; min-height: 20px; margin: 0; accent-color: var(--forest); }
+#catalog .catalog-price-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#catalog .catalog-price-fields label { min-width: 0; font-size: 13px; color: var(--ink-soft); }
+#catalog .catalog-price-fields input { min-width: 0; margin-bottom: 0; }
+#catalog .catalog-price-range { position: relative; height: 44px; margin: 8px 0; }
+#catalog .catalog-price-range::before { content: ''; position: absolute; inset: 20px 0; border-radius: 4px; background: var(--forest); }
+#catalog .catalog-price-range input[type="range"] { position: absolute; inset: 0; width: 100%; height: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; background: transparent; appearance: none; pointer-events: none; }
+#catalog .catalog-price-range input[type="range"]:focus-visible { z-index: 2; }
+#catalog .catalog-price-range input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border: 2px solid var(--paper); border-radius: 50%; background: var(--forest); box-shadow: 0 0 0 1px var(--forest); pointer-events: auto; cursor: grab; }
+#catalog .catalog-price-range input::-moz-range-thumb { width: 18px; height: 18px; border: 2px solid var(--paper); border-radius: 50%; background: var(--forest); box-shadow: 0 0 0 1px var(--forest); pointer-events: auto; cursor: grab; }
+#catalog .catalog-price-range input::-moz-range-track { background: transparent; }
+#catalog .catalog-filter-actions { display: grid; gap: 10px; padding-top: 24px; }
+#catalog .catalog-filter-actions .button { text-align: center; }
+#catalog .catalog-filter-sidebar :focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+#catalog .catalog-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
 #catalog .catalog-products {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
 }
 
@@ -121,4 +160,5 @@
 
 @media (max-width: 600px) {
   #catalog .catalog-products { grid-template-columns: minmax(0, 1fr); }
+  #catalog .catalog-layout { grid-template-columns: minmax(0, 1fr); }
 }

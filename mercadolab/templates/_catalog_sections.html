@@ -1,6 +1,49 @@
-<section id="catalog"><p class="eyebrow">EL PRÓXIMO GRAN HALLAZGO</p><h2>Explora a tu manera</h2><div class="chips"><a href="{{ url_for('index', view='catalog') }}#catalog">Todo el catálogo</a>{% for category in categories %}<a href="{{ url_for('index',category=category.id) }}#catalog">{{ category.name }}</a>{% endfor %}</div><form class="search" method="get"><input type="hidden" name="view" value="catalog"><label for="q">Buscar una pieza</label><input id="q" name="q" value="{{ search }}" maxlength="140" placeholder="Nombre del objeto"><button>Buscar</button></form><div class="grid catalog-products">
+<section id="catalog">
+  <p class="eyebrow">EL PRÓXIMO GRAN HALLAZGO</p>
+  <h2>Explora a tu manera</h2>
+  {% set selected_category = request.args.get('category', '') %}
+  <div class="catalog-layout">
+  <aside class="catalog-filter-sidebar" aria-labelledby="catalog-filter-title">
+    <div class="catalog-filter-heading"><h2 id="catalog-filter-title">Filtrar productos</h2></div>
+    <form id="catalog-filter-form" method="get" action="{{ url_for('index') }}#catalog">
+      <input type="hidden" name="view" value="catalog">
+      <input type="hidden" name="q" value="{{ search }}">
+      <section class="catalog-filter-group">
+        <h3>Categoría</h3>
+        <fieldset><legend class="catalog-sr-only">Selecciona una categoría</legend>
+          <label><input type="radio" name="category" value=""{% if not selected_category %} checked{% endif %}>Todas las categorías</label>
+          {% for category in categories %}
+          <label><input type="radio" name="category" value="{{ category.id }}"{% if selected_category and selected_category|int == category.id %} checked{% endif %}>{{ category.name }}</label>
+          {% endfor %}
+        </fieldset>
+      </section>
+      <section class="catalog-filter-group">
+        <h3>Precio</h3>
+        <div id="catalog-price-range" class="catalog-price-range" hidden>
+          <input id="filter-min-range" type="range" min="0" max="9999" step="0.01" aria-label="Precio mínimo en dólares">
+          <input id="filter-max-range" type="range" min="0" max="9999" step="0.01" aria-label="Precio máximo en dólares">
+        </div>
+        <div class="catalog-price-fields">
+          <label for="filter-min-price">Mín. ($)<input id="filter-min-price" type="number" name="min_price" min="0" max="9999" step="0.01" inputmode="decimal" placeholder="Sin mínimo"></label>
+          <label for="filter-max-price">Máx. ($)<input id="filter-max-price" type="number" name="max_price" min="0" max="9999" step="0.01" inputmode="decimal" placeholder="Sin máximo"></label>
+        </div>
+      </section>
+      <section class="catalog-filter-group">
+        <h3>Disponibilidad</h3>
+        <fieldset><legend class="catalog-sr-only">Selecciona disponibilidad</legend>
+          <label><input type="radio" name="availability" value="" checked>Todos los productos</label>
+          <label><input type="radio" name="availability" value="available">En existencia</label>
+          <label><input type="radio" name="availability" value="sold-out">Agotados</label>
+        </fieldset>
+      </section>
+      <div class="catalog-filter-actions"><button type="submit">Aplicar filtros</button><a class="button secondary" href="{{ url_for('index', view='catalog', q=search) }}#catalog">Limpiar filtros</a></div>
+    </form>
+  </aside>
+  <div class="catalog-results">
+  <p id="catalog-result-count" role="status" hidden></p>
+  <div class="grid catalog-products">
   {% for product in products %}
-  <article class="card catalog-product {{ 'is-sold-out' if product.stock == 0 else ('is-limited' if product.stock <= 2 else 'is-available') }}" aria-labelledby="catalog-product-{{ product.id }}">
+  <article class="card catalog-product {{ 'is-sold-out' if product.stock == 0 else ('is-limited' if product.stock <= 2 else 'is-available') }}" aria-labelledby="catalog-product-{{ product.id }}" data-price="{{ product.price }}" data-stock="{{ product.stock }}">
     <a class="catalog-product-image" href="{{ url_for('product', pid=product.id) }}" aria-label="Ver imagen y detalles de {{ product.name }}">
       <img src="{{ url_for('product_image', pid=product.id) }}" alt="{{ product.name }}" width="400" height="300" loading="lazy">
     </a>
@@ -23,5 +66,7 @@
   {% else %}
   <p class="empty">No hay piezas que coincidan. Prueba otro término o categoría.</p>
   {% endfor %}
-</div></section>
-<section id="about" class="landing-about" aria-labelledby="about-title"><div><p class="eyebrow">LA CURIOSIDAD NOS UNE</p><h2 id="about-title">No es solo un juguete.<br>Es parte de tu historia.</h2></div><div><p>Un personaje favorito, una pieza inesperada, el inicio de algo nuevo. MercadoLab es un espacio para explorar el mundo de los juguetes coleccionables.</p><p class="landing-project-note">Proyecto académico de tienda en línea. Las compras realizadas en esta plataforma son ficticias.</p><a class="landing-text-link" href="#catalog">Encuentra tu próxima pieza ↗</a></div></section>
+</div><p id="catalog-filter-empty" class="empty" hidden>No hay piezas con estos filtros. Ajusta el precio o la disponibilidad.</p>
+  </div>
+  </div>
+</section>
