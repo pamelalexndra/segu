@@ -10,7 +10,7 @@
   font-family: 'Roboto';
   src: url('fonts/roboto-variable.ttf') format('truetype');
   font-style: normal;
-  font-weight: 101 900;
+  font-weight: 100 900;
   font-display: swap;
 }
 .landing-page { --forest: #163e36; --forest-hover: #0c2c26; --ink: #203b34; --ink-soft: #53605a; --ivory: #f8f4ec; --brass: #99622f; --line: #dedacf; background: var(--ivory); }
