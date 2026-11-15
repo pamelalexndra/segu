@@ -24,8 +24,8 @@ def isolated_seed_data(suffix):
     categories = (f'Seed A {suffix}', f'Seed B {suffix}')
     email = f'seed-seller-{suffix}@demo.invalid'
     users = (('seller', 'Seed fixture', email),)
-    products = ((email, categories[1], f'Seed producto 1 {suffix}', '10.00'),
-                (email, categories[0], f'Seed producto 2 {suffix}', '12.50'))
+    products = ((email, categories[1], f'Seed producto 1 {suffix}', 'Descripción 1', '10.00', 8),
+                (email, categories[0], f'Seed producto 2 {suffix}', 'Descripción 2', '12.50', 0))
     return categories, users, products
 
 
@@ -42,7 +42,7 @@ def test_seed_command_creates_demo_data_and_is_idempotent(db_app, monkeypatch):
             assert query('SELECT COUNT(*) n FROM categories WHERE name=%s', (name,), one=True)['n'] == 1
         for role, _, email in cli.DEMO_USERS:
             assert query('SELECT role FROM users WHERE email=%s', (email,))[0]['role'] == role
-        for email, category, name, _ in cli.DEMO_PRODUCTS:
+        for email, category, name, _, _, _ in cli.DEMO_PRODUCTS:
             rows = query('SELECT c.name category FROM products p JOIN users u ON u.id=p.seller_id '
                          'JOIN categories c ON c.id=p.category_id WHERE u.email=%s AND p.name=%s', (email, name))
             assert [r['category'] for r in rows] == [category]
@@ -62,7 +62,7 @@ def test_seed_resolves_real_ids_not_starting_at_one(db_app):
             ids = {r['name']: r['id'] for r in query('SELECT id,name FROM categories WHERE name = ANY(%s)', (list(categories),))}
             assert ids[categories[1]] == high and ids[categories[0]] == high + 1
             seller = query('SELECT id FROM users WHERE email=%s', (users[0][2],), one=True)['id']
-            for _, category, name, _ in products:
+            for _, category, name, _, _, _ in products:
                 row = query('SELECT seller_id, category_id FROM products WHERE name=%s', (name,), one=True)
                 assert row == dict(seller_id=seller, category_id=ids[category])
             assert cli.seed_demo_data('fixture-password-123', categories, users, products) == dict(categories=0, users=0, products=0)
@@ -75,7 +75,7 @@ def test_seed_resolves_real_ids_not_starting_at_one(db_app):
 def test_seed_command_failure_leaves_no_partial_data(db_app, monkeypatch):
     suffix = uuid.uuid4().hex
     categories, users, products = isolated_seed_data(suffix)
-    broken = products + ((users[0][2], categories[0], f'Seed inválido {suffix}', '0.00'),)  # viola CHECK(price>0)
+    broken = products + ((users[0][2], categories[0], f'Seed inválido {suffix}', 'Inválido', '0.00', 1),)  # viola CHECK(price>0)
     monkeypatch.setattr(cli, 'DEMO_CATEGORIES', categories)
     monkeypatch.setattr(cli, 'DEMO_USERS', users)
     monkeypatch.setattr(cli, 'DEMO_PRODUCTS', broken)

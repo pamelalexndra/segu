@@ -1,0 +1,184 @@
+CATALOGO DE IMAGENES - 36 PRODUCTOS / 108 IMAGENES
+Formato: JPEG (.jpg). Dimensiones: 640 x 640 píxeles.
+Imágenes ilustrativas generadas, no fotografías de productos reales.
+Cada producto dispone de tres vistas o representaciones.
+
+01. Oso de peluche clásico  ->  01_oso_de_peluche_clasico/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+02. Bloques de construcción 120 piezas  ->  02_bloques_de_construccion_120_piezas/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+03. Carro deportivo a escala  ->  03_carro_deportivo_a_escala/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+04. Muñeca con vestido rosa  ->  04_muneca_con_vestido_rosa/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+05. Rompecabezas de animales  ->  05_rompecabezas_de_animales/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+06. Robot articulado  ->  06_robot_articulado/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+07. Pelota de fútbol infantil  ->  07_pelota_de_futbol_infantil/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+08. Tren de madera  ->  08_tren_de_madera/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+09. Dinosaurio T-Rex de juguete  ->  09_dinosaurio_t_rex_de_juguete/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+10. Juego de cocina infantil  ->  10_juego_de_cocina_infantil/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+11. Avión de juguete  ->  11_avion_de_juguete/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+12. Pista de carreras  ->  12_pista_de_carreras/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+13. Camión de bomberos  ->  13_camion_de_bomberos/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+14. Set de plastilina  ->  14_set_de_plastilina/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+15. Casita de muñecas  ->  15_casita_de_munecas/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+16. Juego de memoria  ->  16_juego_de_memoria/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+17. Ajedrez infantil  ->  17_ajedrez_infantil/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+18. Camión volquete  ->  18_camion_volquete/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+19. Helicóptero de juguete  ->  19_helicoptero_de_juguete/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+20. Kit de doctor  ->  20_kit_de_doctor/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+21. Peluche de conejo  ->  21_peluche_de_conejo/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+22. Patineta de dedos  ->  22_patineta_de_dedos/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+23. Juego de bolos infantil  ->  23_juego_de_bolos_infantil/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+24. Barco de juguete  ->  24_barco_de_juguete/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+25. Cubo Rubik 3x3  ->  25_cubo_rubik_3x3/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+26. Set de animales de granja  ->  26_set_de_animales_de_granja/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+27. Camioneta todoterreno  ->  27_camioneta_todoterreno/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+28. Guitarra infantil  ->  28_guitarra_infantil/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+29. Kit de burbujas  ->  29_kit_de_burbujas/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+30. Balón de baloncesto mini  ->  30_balon_de_baloncesto_mini/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+31. Títeres de animales  ->  31_titeres_de_animales/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+32. Laberinto de madera  ->  32_laberinto_de_madera/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+33. Set de herramientas infantil  ->  33_set_de_herramientas_infantil/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+34. Cometa arcoíris  ->  34_cometa_arcoiris/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+35. Juego de pesca magnética  ->  35_juego_de_pesca_magnetica/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
+
+36. Cohete espacial de juguete  ->  36_cohete_espacial_de_juguete/
+    imagen_1.jpg
+    imagen_2.jpg
+    imagen_3.jpg
