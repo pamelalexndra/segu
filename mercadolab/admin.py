@@ -11,28 +11,56 @@ bp = Blueprint('admin', __name__)
 @bp.get('/admin')
 @roles('admin')
 def admin():
-    search = '%' + request.args.get('q', '')[:140] + '%'
+    q_products = request.args.get('q_products', '')[:140]
+    p_status = request.args.get('p_status', 'all')
     
-    # Consulta enriquecida con JOINs para mostrar Vendedor y Categoría, y ORDER BY id DESC para estabilidad.
     sql_products = '''
         SELECT p.*, c.name as category_name, u.name as seller_name 
         FROM products p 
         JOIN categories c ON p.category_id = c.id
         JOIN users u ON p.seller_id = u.id
-        WHERE p.active=TRUE AND (p.name ILIKE %s OR u.name ILIKE %s)
-        ORDER BY p.id DESC
+        WHERE p.active=TRUE
     '''
+    params_products = []
     
-    sql_users = '''
-        SELECT id, name, email, role, active 
-        FROM users 
-        WHERE name ILIKE %s OR email ILIKE %s 
-        ORDER BY id DESC
-    '''
+    if q_products:
+        sql_products += ' AND (p.name ILIKE %s OR u.name ILIKE %s)'
+        search_p = f'%{q_products}%'
+        params_products.extend([search_p, search_p])
+        
+    if p_status == 'available':
+        sql_products += ' AND p.stock > 0'
+    elif p_status == 'sold-out':
+        sql_products += ' AND p.stock = 0'
+        
+    sql_products += ' ORDER BY p.id DESC'
+
+    q_users = request.args.get('q_users', '')[:140]
+    u_role = request.args.get('u_role', 'all')
+    u_status = request.args.get('u_status', 'all')
+
+    sql_users = 'SELECT id, name, email, role, active FROM users WHERE 1=1'
+    params_users = []
+
+    if q_users:
+        sql_users += ' AND (name ILIKE %s OR email ILIKE %s)'
+        search_u = f'%{q_users}%'
+        params_users.extend([search_u, search_u])
+        
+    if u_role in ('buyer', 'seller', 'admin'):
+        sql_users += ' AND role = %s'
+        params_users.append(u_role)
+        
+    if u_status == 'active':
+        sql_users += ' AND active = TRUE'
+    elif u_status == 'deleted':
+        sql_users += ' AND active = FALSE'
+
+    sql_users += ' ORDER BY id DESC'
     
-    return render_template('manage.html', mode='admin', 
-                           products=query(sql_products, (search, search)), 
-                           users=query(sql_users, (search, search)))
+    return render_template('admin_manage.html', 
+                           products=query(sql_products, tuple(params_products)), 
+                           users=query(sql_users, tuple(params_users)))
 
 
 @bp.route('/admin/users/new', methods=['GET', 'POST'])
