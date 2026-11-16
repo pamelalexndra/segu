@@ -12,8 +12,27 @@ bp = Blueprint('admin', __name__)
 @roles('admin')
 def admin():
     search = '%' + request.args.get('q', '')[:140] + '%'
-    return render_template('manage.html', mode='admin', products=query('SELECT * FROM products WHERE active=TRUE AND name ILIKE %s', (search,)), users=query('SELECT id,name,email,role,active FROM users WHERE name ILIKE %s OR email ILIKE %s', (search, search)))
-
+    
+    # Consulta enriquecida con JOINs para mostrar Vendedor y Categoría, y ORDER BY id DESC para estabilidad.
+    sql_products = '''
+        SELECT p.*, c.name as category_name, u.name as seller_name 
+        FROM products p 
+        JOIN categories c ON p.category_id = c.id
+        JOIN users u ON p.seller_id = u.id
+        WHERE p.active=TRUE AND (p.name ILIKE %s OR u.name ILIKE %s)
+        ORDER BY p.id DESC
+    '''
+    
+    sql_users = '''
+        SELECT id, name, email, role, active 
+        FROM users 
+        WHERE name ILIKE %s OR email ILIKE %s 
+        ORDER BY id DESC
+    '''
+    
+    return render_template('manage.html', mode='admin', 
+                           products=query(sql_products, (search, search)), 
+                           users=query(sql_users, (search, search)))
 
 
 @bp.route('/admin/users/new', methods=['GET', 'POST'])
@@ -42,7 +61,6 @@ def user_edit(uid=None):
     return render_template('user_form.html', user=user)
 
 
-
 @bp.post('/admin/users/<int:uid>/delete')
 @roles('admin')
 def user_delete(uid):
@@ -56,4 +74,3 @@ def user_delete(uid):
     execute('UPDATE products SET active=FALSE WHERE seller_id=%s', (uid,))
     get_db().commit()
     return redirect(url_for('admin'))
-
