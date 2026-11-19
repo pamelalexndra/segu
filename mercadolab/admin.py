@@ -11,7 +11,7 @@ bp = Blueprint('admin', __name__)
 @bp.get('/admin')
 @roles('admin')
 def admin():
-    q_products = request.args.get('q_products', '')[:140]
+    q_products = request.args.get('q_products', request.args.get('q', ''))[:140]
     p_status = request.args.get('p_status', 'all')
     
     sql_products = '''
@@ -59,7 +59,8 @@ def admin():
     sql_users += ' ORDER BY id DESC'
     
     return render_template('admin_manage.html', 
-                           products=query(sql_products, tuple(params_products)), 
+                           q_products=q_products,
+                           products=query(sql_products, tuple(params_products)),
                            users=query(sql_users, tuple(params_users)))
 
 

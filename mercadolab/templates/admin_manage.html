@@ -23,7 +23,7 @@
     <div class="inventory-controls admin-controls-products" data-product-controls>
         <div>
             <label for="admin-product-search">Buscar producto</label>
-            <input id="admin-product-search" type="search" placeholder="Buscar por nombre o vendedor..." maxlength="140"
+            <input id="admin-product-search" type="search" value="{{ q_products|default('') }}" placeholder="Buscar por nombre o vendedor..." maxlength="140"
                 aria-controls="admin-products-table">
         </div>
         <div>
