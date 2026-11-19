@@ -1,1 +1,5 @@
-{% extends 'base.html' %}{% block content %}<section class="editorial"><p class="eyebrow">NO PUDIMOS COMPLETAR LA SOLICITUD</p><h1>Revisemos ese paso.</h1><p role="alert">{{ message }}</p><a class="button" href="{{ url_for('index') }}">Volver al catálogo</a></section>{% endblock %}
+{% extends 'base.html' %}{% block content %}<section class="editorial">
+  <p class="eyebrow">NO PUDIMOS COMPLETAR LA SOLICITUD</p>
+  <h1>Revisemos ese paso.</h1>
+  <p role="alert">{{ message }}</p><a class="button" href="{{ url_for('index') }}">Volver al catálogo</a>
+</section>{% endblock %}

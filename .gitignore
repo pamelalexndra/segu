@@ -35,3 +35,4 @@ __pycache__/
 !.env.example
 .coverage
 htmlcov/
+.vscode/

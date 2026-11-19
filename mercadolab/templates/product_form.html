@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
 {% block title %}{{ 'Editar' if product else 'Crear' }} producto · MercadoLab{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='product_form.css') }}"><script src="{{ url_for('static', filename='product_form.js') }}" defer></script>{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='product_form.css') }}">
+<script src="{{ url_for('static', filename='product_form.js') }}" defer></script>{% endblock %}
 {% block content %}
 <section class="product-editor" aria-labelledby="product-heading">
   <div class="product-editor-fields">
@@ -8,33 +10,46 @@
     <form method="post" enctype="multipart/form-data">
       <input type="hidden" name="csrf" value="{{ csrf() }}">
       <label for="name">Nombre</label>
-      <input id="name" name="name" value="{{ product.name if product else '' }}" maxlength="140" aria-describedby="name-help" required>
+      <input id="name" name="name" value="{{ product.name if product else '' }}" maxlength="140"
+        aria-describedby="name-help" required>
       <p class="field-help" id="name-help">Máximo 140 caracteres.</p>
       <label for="description">Descripción</label>
-      <textarea id="description" name="description" maxlength="5000" aria-describedby="description-help" required>{{ product.description if product else '' }}</textarea>
+      <textarea id="description" name="description" maxlength="5000" aria-describedby="description-help"
+        required>{{ product.description if product else '' }}</textarea>
       <p class="field-help" id="description-help">Máximo 5000 caracteres.</p>
       <label for="price">Precio (USD)</label>
-      <input id="price" name="price" type="text" inputmode="decimal" pattern="(?!0+(?:[.]0{1,2})?$)0*[0-9]{1,4}(?:[.][0-9]{1,2})?" title="Escribe un precio entre 0.01 y 9999.99, con punto y un máximo de dos decimales. Ejemplo: 145.00." value="{{ product.price if product else '' }}" aria-describedby="price-help price-error" required>
-      <p class="field-help" id="price-help">Entre 0.01 y 9999.99, con punto y un máximo de dos decimales. Ejemplo: 145.00.</p>
-      <p class="field-error" id="price-error">Precio inválido: usa un valor entre 0.01 y 9999.99, con hasta dos decimales.</p>
+      <input id="price" name="price" type="text" inputmode="decimal"
+        pattern="(?!0+(?:[.]0{1,2})?$)0*[0-9]{1,4}(?:[.][0-9]{1,2})?"
+        title="Escribe un precio entre 0.01 y 9999.99, con punto y un máximo de dos decimales. Ejemplo: 145.00."
+        value="{{ product.price if product else '' }}" aria-describedby="price-help price-error" required>
+      <p class="field-help" id="price-help">Entre 0.01 y 9999.99, con punto y un máximo de dos decimales. Ejemplo:
+        145.00.</p>
+      <p class="field-error" id="price-error">Precio inválido: usa un valor entre 0.01 y 9999.99, con hasta dos
+        decimales.</p>
       <label for="stock">Stock</label>
-      <input id="stock" name="stock" type="number" min="0" max="100000" step="1" value="{{ product.stock if product else 0 }}" aria-describedby="stock-help" required>
+      <input id="stock" name="stock" type="number" min="0" max="100000" step="1"
+        value="{{ product.stock if product else 0 }}" aria-describedby="stock-help" required>
       <p class="field-help" id="stock-help">Entre 0 y 100000.</p>
       <label for="category_id">Categoría</label>
       <select id="category_id" name="category_id">
-        {% for category in categories %}<option value="{{ category.id }}" {% if product and product.category_id==category.id %}selected{% endif %}>{{ category.name }}</option>{% endfor %}
+        {% for category in categories %}<option value="{{ category.id }}" {% if product and
+          product.category_id==category.id %}selected{% endif %}>{{ category.name }}</option>{% endfor %}
       </select>
       {% if g.user.role=='admin' %}
       <label for="seller_id">Vendedor</label>
       <select id="seller_id" name="seller_id" required>
-        {% for seller in sellers %}<option value="{{ seller.id }}" {% if product and product.seller_id==seller.id %}selected{% endif %}>{{ seller.name }}</option>{% endfor %}
+        {% for seller in sellers %}<option value="{{ seller.id }}" {% if product and product.seller_id==seller.id
+          %}selected{% endif %}>{{ seller.name }}</option>{% endfor %}
       </select>
       {% endif %}
       <div class="product-image-picker">
         <label for="image">Arrastra o selecciona una imagen</label>
-        <p class="field-help" id="image-help">PNG, JPEG o WEBP · máximo 3 MB · 16 MP. Se guarda con nombre generado por el servidor.</p>
-        <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="image-help image-error">
-        <p class="image-format-error" id="image-error" role="alert" hidden>Formato no permitido. Usa PNG, JPEG o WEBP.</p>
+        <p class="field-help" id="image-help">PNG, JPEG o WEBP · máximo 3 MB · 16 MP. Se guarda con nombre generado por
+          el servidor.</p>
+        <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp"
+          aria-describedby="image-help image-error">
+        <p class="image-format-error" id="image-error" role="alert" hidden>Formato no permitido. Usa PNG, JPEG o WEBP.
+        </p>
       </div>
       <div class="product-form-actions">
         <button type="submit">Guardar producto</button>
@@ -50,7 +65,8 @@
     <p class="preview-seller">Vendido por {{ seller.name }}</p>
     {% endfor %}
     <strong class="preview-price">{{ product.price|money }}</strong>
-    <p class="preview-stock {{ 'is-available' if product.stock > 0 else 'is-sold-out' }}"><span aria-hidden="true">●</span> {{ (product.stock ~ ' disponibles') if product.stock > 0 else 'Agotado' }}</p>
+    <p class="preview-stock {{ 'is-available' if product.stock > 0 else 'is-sold-out' }}"><span
+        aria-hidden="true">●</span> {{ (product.stock ~ ' disponibles') if product.stock > 0 else 'Agotado' }}</p>
     <a class="button preview-link" href="{{ url_for('product', pid=product.id) }}">Ver producto</a>
   </aside>
   {% endif %}
