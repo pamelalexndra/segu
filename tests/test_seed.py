@@ -39,7 +39,8 @@ class FakeTables:
             if seller_id not in self.users:
                 raise psycopg.errors.ForeignKeyViolation('products_seller_id_fkey')
             new_id, self.next_product_id = self.next_product_id, self.next_product_id + 1
-            self.products[new_id] = dict(seller_id=seller_id, category_id=category_id, name=args[2])
+            self.products[new_id] = dict(seller_id=seller_id, category_id=category_id, name=args[2],
+                                         description=args[3], price=args[4], stock=args[5])
         else:
             raise AssertionError(sql)
         return new_id
@@ -65,15 +66,17 @@ def seed(password='demo-password-123'):
 
 def test_demo_products_reference_categories_and_sellers_by_key_not_id():
     emails = {email for role, _, email in cli.DEMO_USERS if role == 'seller'}
-    for seller_email, category, name, price in cli.DEMO_PRODUCTS:
+    for seller_email, category, name, description, price, stock in cli.DEMO_PRODUCTS:
         assert isinstance(category, str) and category in cli.DEMO_CATEGORIES
         assert seller_email in emails
         assert '?' not in name
+        assert description and len(description) <= 5000
+        assert float(price) > 0 and 0 <= stock <= 100000
 
 
 def test_seed_uses_real_ids_when_they_do_not_start_at_one(tables):
     created = seed()
-    assert created == dict(categories=2, users=3, products=4)
+    assert created == dict(categories=2, users=3, products=40)
     assert tables.locks == 1
     ids = {name: i for i, name in tables.categories.items()}
     assert ids['Arte y diseño'] == 41
@@ -81,7 +84,7 @@ def test_seed_uses_real_ids_when_they_do_not_start_at_one(tables):
     seller_id = next(i for i, u in tables.users.items() if u['email'] == 'seller@demo.invalid')
     assert seller_id >= 500
     by_name = {p['name']: p for p in tables.products.values()}
-    for _, category, name, _ in cli.DEMO_PRODUCTS:
+    for _, category, name, _, _, _ in cli.DEMO_PRODUCTS:
         assert by_name[name]['category_id'] == ids[category]
         assert by_name[name]['seller_id'] == seller_id
     assert all(p['category_id'] != 1 for p in tables.products.values())
@@ -126,7 +129,7 @@ def test_seed_command_commits_once_on_success(tables, seed_runner):
     result = runner.invoke(args=['seed'])
     assert result.exit_code == 0, result.output
     assert connection.calls == ['commit']
-    assert '2 categorías, 3 usuarios, 4 productos' in result.output
+    assert '2 categorías, 3 usuarios, 40 productos' in result.output
 
 
 def test_seed_command_rolls_back_everything_on_database_error(tables, seed_runner, monkeypatch):

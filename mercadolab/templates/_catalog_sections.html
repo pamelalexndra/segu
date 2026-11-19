@@ -1,0 +1,99 @@
+<section id="catalog">
+  <p class="eyebrow">EL PRÓXIMO GRAN HALLAZGO</p>
+  <h2>Explora a tu manera</h2>
+  {% set selected_category = request.args.get('category', '') %}
+  <div class="catalog-layout">
+  <aside class="catalog-filter-sidebar" aria-labelledby="catalog-filter-title">
+    <div class="catalog-filter-heading">
+      <h2 id="catalog-filter-title">Filtrar productos</h2>
+      <button class="catalog-filter-toggle" type="button" aria-expanded="true" aria-controls="catalog-filter-form" aria-label="Ocultar filtros">
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+    </div>
+    <form id="catalog-filter-form" method="get" action="{{ url_for('index') }}#catalog">
+      <input type="hidden" name="view" value="catalog">
+      <input type="hidden" name="q" value="{{ search }}">
+      <section class="catalog-filter-group">
+        <h3><button class="catalog-filter-group-toggle" type="button" aria-expanded="true" aria-controls="catalog-category-options">
+          <span>Categoría</span><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="m7 10 5 5 5-5"/></svg>
+        </button></h3>
+        <fieldset id="catalog-category-options" class="catalog-filter-group-content"><legend class="catalog-sr-only">Selecciona una categoría</legend>
+          {% for category in categories %}
+          <label><input type="radio" name="category" value="{{ category.id }}"{% if selected_category and selected_category|int == category.id %} checked{% endif %}>{{ category.name }}</label>
+          {% endfor %}
+        </fieldset>
+      </section>
+      <section class="catalog-filter-group">
+        <h3><button class="catalog-filter-group-toggle" type="button" aria-expanded="true" aria-controls="catalog-price-options">
+          <span>Precio</span><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="m7 10 5 5 5-5"/></svg>
+        </button></h3>
+        <div id="catalog-price-options" class="catalog-filter-group-content">
+          <div id="catalog-price-range" class="catalog-price-range" hidden>
+            <input id="filter-min-range" type="range" min="0" max="9999" step="0.01" aria-label="Precio mínimo en dólares">
+            <input id="filter-max-range" type="range" min="0" max="9999" step="0.01" aria-label="Precio máximo en dólares">
+          </div>
+          <div class="catalog-price-fields">
+            <label for="filter-min-price">Mín. ($)<input id="filter-min-price" type="number" name="min_price" min="0" max="9999" step="0.01" inputmode="decimal" placeholder="Sin mínimo"></label>
+            <label for="filter-max-price">Máx. ($)<input id="filter-max-price" type="number" name="max_price" min="0" max="9999" step="0.01" inputmode="decimal" placeholder="Sin máximo"></label>
+          </div>
+        </div>
+      </section>
+      <section class="catalog-filter-group">
+        <h3><button class="catalog-filter-group-toggle" type="button" aria-expanded="true" aria-controls="catalog-availability-options">
+          <span>Disponibilidad</span><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="m7 10 5 5 5-5"/></svg>
+        </button></h3>
+        <fieldset id="catalog-availability-options" class="catalog-filter-group-content"><legend class="catalog-sr-only">Selecciona disponibilidad</legend>
+          <label><input type="radio" name="availability" value="available">En existencia</label>
+          <label><input type="radio" name="availability" value="sold-out">Agotados</label>
+        </fieldset>
+      </section>
+      <div class="catalog-filter-actions"><button type="submit">Aplicar filtros</button><a class="button secondary" href="{{ url_for('index', view='catalog', q=search) }}#catalog">Limpiar filtros</a></div>
+    </form>
+  </aside>
+  <div class="catalog-results">
+  <p id="catalog-result-count" role="status" hidden></p>
+  <div class="grid catalog-products">
+  {% for product in products %}
+  <article class="card catalog-product {{ 'is-sold-out' if product.stock == 0 else ('is-limited' if product.stock <= 2 else 'is-available') }}" aria-labelledby="catalog-product-{{ product.id }}" data-price="{{ product.price }}" data-stock="{{ product.stock }}">
+    {% if product.stock == 0 %}
+    <div class="catalog-product-image" aria-hidden="true">
+      <img src="{{ url_for('product_image', pid=product.id) }}" alt="{{ product.name }}" width="400" height="300" loading="lazy">
+    </div>
+    {% else %}
+    <a class="catalog-product-image" href="{{ url_for('product', pid=product.id) }}" aria-label="Ver imagen y detalles de {{ product.name }}">
+      <img src="{{ url_for('product_image', pid=product.id) }}" alt="{{ product.name }}" width="400" height="300" loading="lazy">
+    </a>
+    {% endif %}
+    <div class="card-body">
+      <h3 id="catalog-product-{{ product.id }}">{% if product.stock == 0 %}{{ product.name }}{% else %}<a href="{{ url_for('product', pid=product.id) }}">{{ product.name }}</a>{% endif %}</h3>
+      <p class="catalog-product-category">{{ product.category }}</p>
+      <strong class="catalog-product-price">{{ product.price|money }}</strong>
+      <p class="catalog-product-stock">
+        {% if product.stock == 0 %}
+        <span class="catalog-stock-badge">Agotado</span>
+        {% elif product.stock <= 2 %}
+        <span class="catalog-stock-badge">{{ 'Última unidad' if product.stock == 1 else 'Últimas 2 unidades' }}</span>
+        {% else %}
+        <span class="catalog-stock-dot" aria-hidden="true"></span>{{ product.stock }} disponibles
+        {% endif %}
+      </p>
+      {% if product.stock == 0 %}
+      <button class="catalog-product-link" type="button" disabled>No disponible</button>
+      {% else %}
+      <a class="button catalog-product-link" href="{{ url_for('product', pid=product.id) }}" aria-label="Ver producto: {{ product.name }}">Ver producto</a>
+      {% endif %}
+    </div>
+  </article>
+  {% else %}
+  <p class="empty">No hay piezas que coincidan. Prueba otro término o categoría.</p>
+  {% endfor %}
+</div>
+  <nav id="catalog-pagination" class="catalog-pagination" aria-label="Paginación del catálogo" hidden>
+    <button class="catalog-pagination-step" type="button" data-page-action="previous" aria-label="Ir a la página anterior">Anterior</button>
+    <span class="catalog-pagination-pages" aria-label="Páginas"></span>
+    <button class="catalog-pagination-step" type="button" data-page-action="next" aria-label="Ir a la página siguiente">Siguiente</button>
+  </nav>
+  <p id="catalog-filter-empty" class="empty" hidden>No hay piezas con estos filtros. Ajusta el precio o la disponibilidad.</p>
+  </div>
+  </div>
+</section>
