@@ -21,7 +21,10 @@
         </tr>{% endfor %}</tbody>
     </table>
   </div>
-  <h2>Subtotal y total: {{ invoice.total|money }}</h2>
+  <h2 class="invoice-total">Total pagado: {{ invoice.total|money }}</h2>
   <p>Sin impuestos ni cargos adicionales. Documento académico, sin validez fiscal.</p>
-  <p class="print-help">Imprime desde el menú de tu navegador (Ctrl+P).</p>
+  <div class="invoice-actions no-print">
+    <button type="button" data-print-invoice>Imprimir</button>
+    <a class="button secondary" href="{{ url_for('invoice_download', iid=invoice.id) }}">Descargar</a>
+  </div>
 </article>{% endblock %}

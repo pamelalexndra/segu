@@ -15,6 +15,12 @@ def register():
         if "@" not in email or "." not in email.split("@")[-1]:
             raise ValueError("Correo electrónico inválido.")
         password = text_field("password", 128, 12)
+        confirmation = request.form.get("confirm_password", "")
+        if password != confirmation:
+            raise ValueError("Las contraseñas no coinciden.")
+        if not (any(c.isupper() for c in password) and any(c.islower() for c in password)
+                and any(c.isdigit() for c in password) and any(not c.isalnum() for c in password)):
+            raise ValueError("La contraseña debe incluir mayúsculas, minúsculas, números y símbolos.")
         execute(
             "INSERT INTO users(name,email,password_hash,role) VALUES (%s,%s,%s,'buyer')",
             (name, email, generate_password_hash(password)),

@@ -21,14 +21,15 @@ def test_registration_always_buyer_and_hashes_password(client, auth_app):
             csrf=token,
             name="Nueva",
             email="new@demo.invalid",
-            password="password-demo-123",
+            password="Password-demo-123!",
+            confirm_password="Password-demo-123!",
             role="admin",
         ),
     )
     assert response.status_code == 302
     sql, args = auth_app[2][0]
     assert "'buyer'" in sql
-    assert args[2] != "password-demo-123"
+    assert args[2] != "Password-demo-123!"
 
 
 def test_registration_rejects_short_password(client, auth_app):

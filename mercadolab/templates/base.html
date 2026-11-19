@@ -7,6 +7,7 @@
   <title>{% block title %}MercadoLab · Objetos con historia{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   {% block extra_head %}{% endblock %}
+  <script src="{{ url_for('static', filename='forms.js') }}" defer></script>
   <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
 </head>
@@ -23,7 +24,7 @@
           }}){% endif %}</a>
         <form method="post" action="{{ url_for('logout') }}">
           <input type="hidden" name="csrf" value="{{ csrf() }}">
-          <button class="secondary">Salir</button>
+          <button class="secondary">Cerrar sesión</button>
         </form>
         {% else %}
         <a href="{{ url_for('login') }}">Ingresar</a>

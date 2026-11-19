@@ -1,4 +1,5 @@
 import secrets
+import re
 from decimal import Decimal, InvalidOperation
 from io import BytesIO
 from pathlib import Path
@@ -40,7 +41,10 @@ def save_image(pid):
 def write_product(pid=None):
     name, description = text_field("name", 140), text_field("description", 5000)
     try:
-        price = Decimal(request.form.get("price", ""))
+        raw_price = request.form.get("price", "").strip()
+        if not raw_price or not re.fullmatch(r"[0-9]+(?:[.,][0-9]{1,2})?", raw_price):
+            raise ValueError("Precio inválido: utiliza solo números y un punto o coma decimal.")
+        price = Decimal(raw_price.replace(",", "."))
         if (
             not price.is_finite()
             or price <= 0

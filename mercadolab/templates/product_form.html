@@ -19,7 +19,7 @@
       <p class="field-help" id="description-help">Máximo 5000 caracteres.</p>
       <label for="price">Precio (USD)</label>
       <input id="price" name="price" type="text" inputmode="decimal"
-        pattern="(?!0+(?:[.]0{1,2})?$)0*[0-9]{1,4}(?:[.][0-9]{1,2})?"
+        pattern="[0-9]+([.,][0-9]{1,2})?"
         title="Escribe un precio entre 0.01 y 9999.99, con punto y un máximo de dos decimales. Ejemplo: 145.00."
         value="{{ product.price if product else '' }}" aria-describedby="price-help price-error" required>
       <p class="field-help" id="price-help">Entre 0.01 y 9999.99, con punto y un máximo de dos decimales. Ejemplo:
@@ -31,7 +31,7 @@
         value="{{ product.stock if product else 0 }}" aria-describedby="stock-help" required>
       <p class="field-help" id="stock-help">Entre 0 y 100000.</p>
       <label for="category_id">Categoría</label>
-      <select id="category_id" name="category_id">
+      <select id="category_id" name="category_id" required>
         {% for category in categories %}<option value="{{ category.id }}" {% if product and
           product.category_id==category.id %}selected{% endif %}>{{ category.name }}</option>{% endfor %}
       </select>
@@ -52,7 +52,7 @@
         </p>
       </div>
       <div class="product-form-actions">
-        <button type="submit">Guardar producto</button>
+        <button type="submit" data-product-save disabled>Guardar producto</button>
         <a class="button secondary" href="{{ url_for(g.user.role) }}">Cancelar</a>
       </div>
     </form>

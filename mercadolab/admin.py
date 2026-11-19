@@ -73,14 +73,16 @@ def user_edit(uid=None):
                     (generate_password_hash(text_field("password", 128, 12)), uid),
                 )
         else:
+            password = text_field("password", 128, 12)
+            confirmation = request.form.get("confirm_password", "")
+            if password != confirmation:
+                raise ValueError("Las contraseñas no coinciden.")
+            if not (any(c.isupper() for c in password) and any(c.islower() for c in password)
+                    and any(c.isdigit() for c in password) and any(not c.isalnum() for c in password)):
+                raise ValueError("La contraseña debe incluir mayúsculas, minúsculas, números y símbolos.")
             execute(
                 "INSERT INTO users(name,email,role,password_hash) VALUES(%s,%s,%s,%s)",
-                (
-                    name,
-                    email,
-                    role,
-                    generate_password_hash(text_field("password", 128, 12)),
-                ),
+                (name, email, role, generate_password_hash(password)),
             )
         get_db().commit()
         return redirect(url_for("admin"))
