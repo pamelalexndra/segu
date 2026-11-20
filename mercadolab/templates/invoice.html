@@ -1,1 +1,30 @@
-{% extends 'base.html' %}{% block content %}<article class="panel invoice"><p class="eyebrow">MERCADOLAB · COMPROBANTE DE COMPRA FICTICIA</p><h1>Factura #{{ invoice.id }}</h1><p>{{ invoice.created_at }}</p><p>{{ invoice.buyer_name }} · {{ invoice.buyer_email }}</p><div class="table-scroll"><table><thead><tr><th>Artículo</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th></tr></thead><tbody>{% for item in items %}<tr><td>{{ item.name }}</td><td>{{ item.quantity }}</td><td>{{ item.price|money }}</td><td>{{ (item.price*item.quantity)|money }}</td></tr>{% endfor %}</tbody></table></div><h2>Subtotal y total: {{ invoice.total|money }}</h2><p>Sin impuestos ni cargos adicionales. Documento académico, sin validez fiscal.</p><p class="print-help">Imprime desde el menú de tu navegador (Ctrl+P).</p></article>{% endblock %}
+{% extends 'base.html' %}{% block content %}<article class="panel invoice">
+  <p class="eyebrow">MERCADOLAB · COMPROBANTE DE COMPRA FICTICIA</p>
+  <h1>Factura #{{ invoice.id }}</h1>
+  <p>{{ invoice.created_at }}</p>
+  <p>{{ invoice.buyer_name }} · {{ invoice.buyer_email }}</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Artículo</th>
+          <th>Cantidad</th>
+          <th>Precio unitario</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>{% for item in items %}<tr>
+          <td>{{ item.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.price|money }}</td>
+          <td>{{ (item.price*item.quantity)|money }}</td>
+        </tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <h2 class="invoice-total">Total pagado: {{ invoice.total|money }}</h2>
+  <p>Sin impuestos ni cargos adicionales. Documento académico, sin validez fiscal.</p>
+  <div class="invoice-actions no-print">
+    <button type="button" data-print-invoice>Imprimir</button>
+    <a class="button secondary" href="{{ url_for('invoice_download', iid=invoice.id) }}">Descargar</a>
+  </div>
+</article>{% endblock %}

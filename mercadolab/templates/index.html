@@ -1,9 +1,13 @@
 {% extends 'base.html' %}
-{% block body_class %}{% if not (request.path == '/catalog' or request.args.get('view') == 'catalog' or request.args.get('q') or request.args.get('category')) %}landing-home{% endif %}{% endblock %}
+{% block body_class %}{% if not (request.path == '/catalog' or request.args.get('view') == 'catalog' or
+request.args.get('q') or request.args.get('category')) %}landing-home{% endif %}{% endblock %}
 
-{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='catalog-cards.css') }}"><script src="{{ url_for('static', filename='catalog-filters.js') }}" defer></script>{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='catalog-cards.css') }}">
+<script src="{{ url_for('static', filename='catalog-filters.js') }}" defer></script>{% endblock %}
 {% block content %}
-{% if request.path == '/catalog' or request.args.get('view') == 'catalog' or request.args.get('q') or request.args.get('category') %}
+{% if request.path == '/catalog' or request.args.get('view') == 'catalog' or request.args.get('q') or
+request.args.get('category') %}
 {% include '_catalog_sections.html' %}
 {% else %}
 {% include '_landing_hero.html' %}
