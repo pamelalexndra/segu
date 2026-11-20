@@ -108,10 +108,15 @@
     {% endif %}
     <dialog class="inventory-delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description"
         data-delete-dialog>
-        <h2 id="delete-title">Eliminar producto</h2>
-        <p id="delete-description">El producto dejará de mostrarse en el catálogo. Las facturas históricas se conservan
-            con sus datos originales.</p>
-        <p class="delete-product-name" data-delete-name></p>
+        <div class="delete-dialog-heading">
+            <h2 id="delete-title">Eliminar producto</h2>
+        </div>
+        <p id="delete-description" class="delete-dialog-description">El producto dejará de mostrarse en el catálogo.
+            Las facturas históricas conservarán sus datos originales.</p>
+        <div class="delete-product-summary">
+            <span>Producto seleccionado</span>
+            <strong class="delete-product-name" data-delete-name></strong>
+        </div>
         <form method="post" data-delete-form>
             <input type="hidden" name="csrf" value="{{ csrf() }}">
             <input type="hidden" name="confirm" value="yes">

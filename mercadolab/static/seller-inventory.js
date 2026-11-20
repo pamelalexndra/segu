@@ -20,12 +20,14 @@
         dialog.querySelector("[data-delete-name]").textContent =
           row.querySelector("[data-product-name]").textContent;
         dialog.showModal();
+        document.documentElement.classList.add("inventory-dialog-open");
       });
     });
     dialog
       .querySelector("[data-delete-cancel]")
       .addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("inventory-dialog-open");
       if (trigger) trigger.focus();
     });
   }
