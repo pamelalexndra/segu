@@ -1,4 +1,15 @@
-{% extends 'base.html' %}{% block content %}
-<section class="hero"><div><p class="eyebrow">EL VALOR DE LO SINGULAR</p><h1>Objetos con historia.<br>Hallazgos extraordinarios.</h1><p>Piezas que despiertan la curiosidad, cuentan una historia y encuentran un nuevo lugar.</p><a class="button" href="#catalog">Descubrir la colección ↗</a></div><div class="hero-art"><img src="{{ url_for('static',filename='object.svg') }}" alt="Composición de objetos geométricos de colección"><span>SELECCIÓN / 2026</span></div></section>
-<section id="catalog"><p class="eyebrow">EL PRÓXIMO GRAN HALLAZGO</p><h2>Explora a tu manera</h2><div class="chips"><a href="{{ url_for('index') }}#catalog">Todo el catálogo</a>{% for category in categories %}<a href="{{ url_for('index',category=category.id) }}#catalog">{{ category.name }}</a>{% endfor %}</div><form class="search" method="get"><label for="q">Buscar una pieza</label><input id="q" name="q" value="{{ search }}" maxlength="140" placeholder="Nombre del objeto"><button>Buscar</button></form><div class="grid">{% for product in products %}<article class="card"><a href="{{ url_for('product',pid=product.id) }}"><img src="{{ url_for('product_image',pid=product.id) }}" alt="{{ product.name }}"><div class="card-body"><span class="eyebrow">{{ product.category }}</span><h3>{{ product.name }}</h3><strong>{{ product.price|money }}</strong><p>{{ product.stock }} disponibles</p></div></a></article>{% else %}<p class="empty">No hay piezas que coincidan. Prueba otro término o categoría.</p>{% endfor %}</div></section><section class="editorial"><p class="eyebrow">UNA NUEVA PERSPECTIVA</p><h2>El principio de tu próxima colección.</h2><p>Descubre pequeños detalles que hacen extraordinario lo cotidiano.</p></section>
+{% extends 'base.html' %}
+{% block body_class %}{% if not (request.path == '/catalog' or request.args.get('view') == 'catalog' or
+request.args.get('q') or request.args.get('category')) %}landing-home{% endif %}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='catalog-cards.css') }}">
+<script src="{{ url_for('static', filename='catalog-filters.js') }}" defer></script>{% endblock %}
+{% block content %}
+{% if request.path == '/catalog' or request.args.get('view') == 'catalog' or request.args.get('q') or
+request.args.get('category') %}
+{% include '_catalog_sections.html' %}
+{% else %}
+{% include '_landing_hero.html' %}
+{% endif %}
 {% endblock %}

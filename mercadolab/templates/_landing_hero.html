@@ -1,0 +1,35 @@
+<section class="landing-hero" aria-labelledby="landing-title">
+  <div class="landing-intro">
+    <p class="eyebrow">PARA QUIENES NUNCA DEJAN DE COLECCIONAR</p>
+    <h1 id="landing-title">Pequeñas piezas.<br><em>Grandes historias.</em></h1>
+    <p class="landing-lead">La emoción de encontrar ese juguete que faltaba en tu colección. Explora, descubre y vuelve
+      a mirar con curiosidad.</p>
+    <div class="landing-actions"><a class="button" href="{{ url_for('index', view='catalog') }}#catalog">Explorar la
+        colección <span class="landing-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg></span></a></div>
+    <div class="landing-notes">
+      <p><span>01 / DESCUBRE</span>Encuentra tu próxima pieza</p>
+      <p><span>02 / COLECCIONA</span>Dale lugar a tus favoritos</p>
+    </div>
+  </div>
+  <div class="landing-showcase">
+    {% if products %}
+    {% set featured = products|first %}
+    <a class="landing-feature-image" href="{{ url_for('product', pid=featured.id) }}"
+      aria-label="Ver detalles de {{ featured.name }}"><img src="{{ url_for('product_image', pid=featured.id) }}"
+        alt="{{ featured.name }}" width="640" height="540" fetchpriority="high"></a>
+    <div class="landing-caption">
+      <div>
+        <h2><a href="{{ url_for('product', pid=featured.id) }}">{{ featured.name }}</a></h2>
+      </div><strong>{{ featured.price|money }}</strong>
+    </div>
+    {% else %}
+    <div class="landing-feature-image"><img src="{{ url_for('static', filename='object.svg') }}"
+        alt="Ilustración decorativa de objetos de colección" width="640" height="540"></div>
+    <div class="landing-caption">
+      <h2>Cada colección empieza con curiosidad.</h2>
+    </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,3 +1,43 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}MercadoLab · Objetos con historia{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
-<body><a class="skip" href="#main">Saltar al contenido</a><header><nav class="wrap" aria-label="Principal"><a class="brand" href="{{ url_for('index') }}">MercadoLab<span>COLECCIONES & HALLAZGOS</span></a><a href="{{ url_for('index') }}">Explorar</a><div class="nav-actions">{% if g.user %}<a href="{{ url_for(g.user.role) }}">{{ g.user.name }}{% if g.user.role=='buyer' %} · Carrito ({{ cart_count }}){% endif %}</a><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="secondary">Salir</button></form>{% else %}<a href="{{ url_for('login') }}">Ingresar</a><a class="button" href="{{ url_for('register') }}">Crear cuenta</a>{% endif %}</div></nav></header><main id="main" class="wrap">{% for message in get_flashed_messages() %}<p class="alert" role="status">{{ message }}</p>{% endfor %}{% block content %}{% endblock %}</main><footer class="wrap"><strong>MercadoLab</strong><p>Objetos con historia. Hallazgos extraordinarios.</p><small>Una selección hecha para descubrir.</small></footer></body></html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}MercadoLab · Objetos con historia{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block extra_head %}{% endblock %}
+  <script src="{{ url_for('static', filename='forms.js') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+
+<body class="landing-page site-shell {% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header>
+    <nav class="wrap" aria-label="Principal">
+      <a class="brand" href="{{ request.script_root }}/">MercadoLab<span>COLECCIONES & HALLAZGOS</span></a>
+      {% block primary_links %}{% include '_header_search.html' %}{% endblock %}
+      <div class="nav-actions">
+        {% if g.user %}
+        <a href="{{ url_for(g.user.role) }}">{{ g.user.name }}{% if g.user.role=='buyer' %} · Carrito ({{ cart_count
+          }}){% endif %}</a>
+        <form method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf" value="{{ csrf() }}">
+          <button class="secondary">Cerrar sesión</button>
+        </form>
+        {% else %}
+        <a href="{{ url_for('login') }}">Ingresar</a>
+        <a class="button" href="{{ url_for('register') }}">Crear cuenta</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    {% for message in get_flashed_messages() %}<p class="alert" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  {% block footer %}{% include '_site_footer.html' %}{% endblock %}
+</body>
+
+</html>
