@@ -63,21 +63,28 @@
                         <span class="inventory-badge {{ 'is-available' if p.stock > 0 else 'is-sold-out' }}">{{
                             'Disponible' if p.stock > 0 else 'Agotado' }}</span>
                     </td>
-                    <td>
-                        <div class="inventory-actions">
-                            <a class="inventory-edit" href="{{ url_for('product_edit', pid=p.id) }}"
-                                aria-label="Editar {{ p.name }}">Editar</a>
-                            <button type="button" class="inventory-delete" data-delete-open hidden
-                                aria-label="Eliminar {{ p.name }}">Eliminar</button>
-                            <details data-delete-fallback>
-                                <summary aria-label="Eliminar {{ p.name }}">Eliminar</summary>
-                                <form method="post" action="{{ url_for('product_delete', pid=p.id) }}">
-                                    <input type="hidden" name="csrf" value="{{ csrf() }}">
-                                    <label><input type="checkbox" name="confirm" value="yes" required> Confirmo eliminar
-                                        {{ p.name }}</label>
-                                    <button class="danger">Eliminar producto</button>
-                                </form>
-                            </details>
+                    <td class="inventory-actions-cell">
+                        <div class="inventory-actions" data-action-menu-holder>
+                            <button type="button" class="action-menu-trigger" data-action-menu-trigger
+                                aria-label="Abrir acciones de {{ p.name }}" aria-haspopup="menu">
+                                <span aria-hidden="true">&#8942;</span>
+                            </button>
+                            <div class="action-menu-options" data-action-menu role="menu"
+                                aria-label="Acciones de {{ p.name }}">
+                                <a href="{{ url_for('product_edit', pid=p.id) }}" role="menuitem"
+                                    aria-label="Editar {{ p.name }}">Editar</a>
+                                <button type="button" class="inventory-delete" data-delete-open hidden role="menuitem"
+                                    aria-label="Eliminar {{ p.name }}">Eliminar</button>
+                                <details data-delete-fallback>
+                                    <summary aria-label="Eliminar {{ p.name }}">Eliminar</summary>
+                                    <form method="post" action="{{ url_for('product_delete', pid=p.id) }}">
+                                        <input type="hidden" name="csrf" value="{{ csrf() }}">
+                                        <label><input type="checkbox" name="confirm" value="yes" required> Confirmo
+                                            eliminar {{ p.name }}</label>
+                                        <button class="danger">Eliminar producto</button>
+                                    </form>
+                                </details>
+                            </div>
                         </div>
                     </td>
                 </tr>

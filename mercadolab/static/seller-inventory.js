@@ -2,6 +2,9 @@
   "use strict";
   const inventory = document.querySelector("[data-inventory]");
   if (!inventory) return;
+  inventory.querySelectorAll("[data-action-menu]").forEach((menu) => {
+    menu.hidden = true;
+  });
   const dialog = inventory.querySelector("[data-delete-dialog]");
   if (dialog && typeof dialog.showModal === "function") {
     const form = dialog.querySelector("[data-delete-form]");
