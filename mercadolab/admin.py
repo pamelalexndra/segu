@@ -11,9 +11,56 @@ bp = Blueprint('admin', __name__)
 @bp.get('/admin')
 @roles('admin')
 def admin():
-    search = '%' + request.args.get('q', '')[:140] + '%'
-    return render_template('manage.html', mode='admin', products=query('SELECT * FROM products WHERE active=TRUE AND name ILIKE %s', (search,)), users=query('SELECT id,name,email,role,active FROM users WHERE name ILIKE %s OR email ILIKE %s', (search, search)))
+    q_products = request.args.get('q_products', '')[:140]
+    p_status = request.args.get('p_status', 'all')
+    
+    sql_products = '''
+        SELECT p.*, c.name as category_name, u.name as seller_name 
+        FROM products p 
+        JOIN categories c ON p.category_id = c.id
+        JOIN users u ON p.seller_id = u.id
+        WHERE p.active=TRUE
+    '''
+    params_products = []
+    
+    if q_products:
+        sql_products += ' AND (p.name ILIKE %s OR u.name ILIKE %s)'
+        search_p = f'%{q_products}%'
+        params_products.extend([search_p, search_p])
+        
+    if p_status == 'available':
+        sql_products += ' AND p.stock > 0'
+    elif p_status == 'sold-out':
+        sql_products += ' AND p.stock = 0'
+        
+    sql_products += ' ORDER BY p.id DESC'
 
+    q_users = request.args.get('q_users', '')[:140]
+    u_role = request.args.get('u_role', 'all')
+    u_status = request.args.get('u_status', 'all')
+
+    sql_users = 'SELECT id, name, email, role, active FROM users WHERE 1=1'
+    params_users = []
+
+    if q_users:
+        sql_users += ' AND (name ILIKE %s OR email ILIKE %s)'
+        search_u = f'%{q_users}%'
+        params_users.extend([search_u, search_u])
+        
+    if u_role in ('buyer', 'seller', 'admin'):
+        sql_users += ' AND role = %s'
+        params_users.append(u_role)
+        
+    if u_status == 'active':
+        sql_users += ' AND active = TRUE'
+    elif u_status == 'deleted':
+        sql_users += ' AND active = FALSE'
+
+    sql_users += ' ORDER BY id DESC'
+    
+    return render_template('admin_manage.html', 
+                           products=query(sql_products, tuple(params_products)), 
+                           users=query(sql_users, tuple(params_users)))
 
 
 @bp.route('/admin/users/new', methods=['GET', 'POST'])
@@ -25,7 +72,7 @@ def user_edit(uid=None):
         abort(404)
     if request.method == 'POST':
         name, email, role = text_field('name', 100), text_field('email', 190).lower(), request.form.get('role')
-        if role not in ('buyer', 'seller', 'admin') or '@' not in email:
+        if role not in ('buyer', 'seller', 'admin') or '@' not in email or '.' not in email.split('@')[-1]:
             raise ValueError('Correo o rol inválido.')
         if uid == g.user['id'] and role != 'admin':
             raise ValueError('No puedes quitar tu propio rol administrador.')
@@ -42,7 +89,6 @@ def user_edit(uid=None):
     return render_template('user_form.html', user=user)
 
 
-
 @bp.post('/admin/users/<int:uid>/delete')
 @roles('admin')
 def user_delete(uid):
@@ -56,4 +102,3 @@ def user_delete(uid):
     execute('UPDATE products SET active=FALSE WHERE seller_id=%s', (uid,))
     get_db().commit()
     return redirect(url_for('admin'))
-
