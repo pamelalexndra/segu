@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factura #{{ invoice.id }} · MercadoLab</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+<style>body{padding:32px}.invoice{max-width:900px;margin:auto}.invoice-total{margin-top:24px}@media print{body{padding:0}}</style>
+</head><body><article class="panel invoice">
+<p class="eyebrow">MERCADOLAB · COMPROBANTE DE COMPRA FICTICIA</p><h1>Factura #{{ invoice.id }}</h1>
+<p>{{ invoice.created_at }}</p><p>{{ invoice.buyer_name }} · {{ invoice.buyer_email }}</p>
+<div class="table-scroll"><table><thead><tr><th>Artículo</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th></tr></thead>
+<tbody>{% for item in items %}<tr><td>{{ item.name }}</td><td>{{ item.quantity }}</td><td>{{ item.price|money }}</td><td>{{ (item.price*item.quantity)|money }}</td></tr>{% endfor %}</tbody></table></div>
+<h2>Total pagado: {{ invoice.total|money }}</h2><p>Sin impuestos ni cargos adicionales. Documento académico, sin validez fiscal.</p>
+</article></body></html>
