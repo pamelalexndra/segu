@@ -147,15 +147,19 @@
                 </tr>
             </thead>
             <tbody>
+                {% set role_labels = {'buyer': 'Comprador', 'seller': 'Vendedor', 'admin': 'Admin'} %}
                 {% for user in users %}
                 <tr data-user-row data-role="{{ user.role }}"
                     data-status="{{ 'active' if user.active else 'deleted' }}">
                     <th scope="row">
                         <span data-user-name class="admin-user-name">{{ user.name }}</span>
+                        {% if g.user and user.id == g.user.id %}
+                        <span class="admin-user-self">(Tú)</span>
+                        {% endif %}
                     </th>
                     <td data-user-email>{{ user.email }}</td>
                     <td>
-                        <span class="admin-user-role">{{ user.role }}</span>
+                        <span class="admin-user-role">{{ role_labels.get(user.role, user.role) }}</span>
                     </td>
                     <td>
                         <span class="inventory-badge {{ 'is-available' if user.active else 'is-sold-out' }}">{{ 'Activo'
@@ -165,7 +169,7 @@
                         <div class="inventory-actions">
                             <a class="inventory-edit" href="{{ url_for('user_edit', uid=user.id) }}"
                                 aria-label="Editar usuario {{ user.name }}">Editar</a>
-                            {% if user.active %}
+                            {% if user.active and (not g.user or user.id != g.user.id) %}
                             <button type="button" class="inventory-delete" data-delete-open hidden
                                 aria-label="Eliminar usuario {{ user.name }}">Eliminar</button>
                             <details data-delete-fallback>

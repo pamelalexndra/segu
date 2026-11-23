@@ -3,7 +3,7 @@
     const root = document.querySelector('[data-admin-inventory]');
     if (!root) return;
 
-    // --- MODAL DE ELIMINACIÓN (PRODUCTOS Y USUARIOS) ---
+    // MODAL DE ELIMINACIÓN 
     const dialog = root.querySelector('[data-delete-dialog]');
     if (dialog && typeof dialog.showModal === 'function') {
         const form = dialog.querySelector('[data-delete-form]');
@@ -63,7 +63,7 @@
 
     const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
 
-    // --- FILTRADO DE PRODUCTOS ---
+    // FILTRADO DE PRODUCTOS
     const prodControls = root.querySelector('[data-product-controls]');
     const prodSearch = root.querySelector('#admin-product-search');
     const prodStatus = root.querySelector('#admin-product-status');
@@ -106,7 +106,7 @@
         filterProducts();
     }
 
-    // --- FILTRADO DE USUARIOS ---
+    // FILTRADO DE USUARIOS
     const userControls = root.querySelector('[data-user-controls]');
     const userSearch = root.querySelector('#admin-user-search');
     const userRole = root.querySelector('#admin-user-role');
