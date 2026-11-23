@@ -3,6 +3,53 @@
     const root = document.querySelector('[data-admin-inventory]');
     if (!root) return;
 
+    // --- MODAL DE ELIMINACIÓN (PRODUCTOS Y USUARIOS) ---
+    const dialog = root.querySelector('[data-delete-dialog]');
+    if (dialog && typeof dialog.showModal === 'function') {
+        const form = dialog.querySelector('[data-delete-form]');
+        const titleEl = dialog.querySelector('#delete-title');
+        const descEl = dialog.querySelector('#delete-description');
+        const nameEl = dialog.querySelector('[data-delete-name]');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        let trigger;
+
+        root.querySelectorAll('[data-delete-open]').forEach((button) => {
+            const row = button.closest('[data-product-row], [data-user-row]');
+            if (!row) return;
+            const fallback = row.querySelector('[data-delete-fallback]');
+            if (!fallback) return;
+
+            button.hidden = false;
+            fallback.hidden = true;
+
+            button.addEventListener('click', () => {
+                trigger = button;
+                const isUser = row.hasAttribute('data-user-row');
+
+                form.action = fallback.querySelector('form').action;
+                nameEl.textContent = isUser
+                    ? row.querySelector('[data-user-name]').textContent
+                    : row.querySelector('[data-product-name]').textContent;
+
+                if (titleEl) titleEl.textContent = isUser ? 'Eliminar usuario' : 'Eliminar producto';
+                if (descEl) {
+                    descEl.textContent = isUser
+                        ? 'La cuenta dejará de estar activa en el sistema y sus productos también se desactivarán. Los datos históricos se conservan.'
+                        : 'El producto dejará de mostrarse en el catálogo. Las facturas históricas se conservan con sus datos originales.';
+                }
+                if (submitBtn) submitBtn.textContent = isUser ? 'Eliminar usuario' : 'Eliminar producto';
+
+                dialog.showModal();
+            });
+        });
+
+        const cancelBtn = dialog.querySelector('[data-delete-cancel]');
+        if (cancelBtn) cancelBtn.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => {
+            if (trigger) trigger.focus();
+        });
+    }
+
     const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
 
     // --- FILTRADO DE PRODUCTOS ---
@@ -49,7 +96,7 @@
     // --- FILTRADO DE USUARIOS ---
     const userSearch = root.querySelector('#admin-user-search');
     const userRole = root.querySelector('#admin-user-role');
-    const userStatus = root.querySelector('#admin-user-role') ? root.querySelector('#admin-user-status') : null;
+    const userStatus = root.querySelector('#admin-user-status');
     const userCount = root.querySelector('[data-user-count]');
     const userEmpty = root.querySelector('[data-user-no-results]');
     const userRows = Array.from(root.querySelectorAll('[data-user-row]'), (row) => ({
