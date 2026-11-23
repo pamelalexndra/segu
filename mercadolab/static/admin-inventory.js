@@ -64,6 +64,7 @@
     const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
 
     // FILTRADO DE PRODUCTOS
+    const prodTableWrap = root.querySelector('[data-product-table-wrap]');
     const prodControls = root.querySelector('[data-product-controls]');
     const prodSearch = root.querySelector('#admin-product-search');
     const prodStatus = root.querySelector('#admin-product-status');
@@ -88,6 +89,9 @@
         });
         if (prodCount) prodCount.textContent = `${visible} de ${prodRows.length} productos`;
         if (prodEmpty) prodEmpty.hidden = visible !== 0;
+        if (prodCount) prodCount.textContent = `${visible} de ${prodRows.length} productos`;
+        if (prodTableWrap) prodTableWrap.hidden = visible === 0;
+        if (prodEmpty) prodEmpty.hidden = visible !== 0;
     }
 
     if (prodControls && prodSearch && prodStatus) {
@@ -107,6 +111,7 @@
     }
 
     // FILTRADO DE USUARIOS
+    const userTableWrap = root.querySelector('[data-user-table-wrap]');
     const userControls = root.querySelector('[data-user-controls]');
     const userSearch = root.querySelector('#admin-user-search');
     const userRole = root.querySelector('#admin-user-role');
@@ -133,6 +138,9 @@
             if (row.hidden) row.querySelectorAll('details[open]').forEach(d => d.open = false);
         });
         if (userCount) userCount.textContent = `${visible} de ${userRows.length} usuarios`;
+        if (userEmpty) userEmpty.hidden = visible !== 0;
+        if (userCount) userCount.textContent = `${visible} de ${userRows.length} usuarios`;
+        if (userTableWrap) userTableWrap.hidden = visible === 0;
         if (userEmpty) userEmpty.hidden = visible !== 0;
     }
 

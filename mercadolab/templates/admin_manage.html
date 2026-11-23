@@ -41,7 +41,8 @@
     <p class="inventory-count" role="status" aria-live="polite" aria-atomic="true" data-product-count>{{ products|length
         }} productos</p>
 
-    <div class="inventory-table-wrap" role="region" aria-label="Productos de la tienda" tabindex="0">
+    <div class="inventory-table-wrap" role="region" aria-label="Productos de la tienda" tabindex="0"
+        data-product-table-wrap>
         <table id="admin-products-table">
             <caption class="inventory-sr-only">Productos activos de la tienda: pieza, vendedor, precio, stock y acciones
             </caption>
@@ -67,7 +68,13 @@
                     </th>
                     <td data-product-seller>{{ p.seller_name }}</td>
                     <td class="inventory-number">{{ p.price|money }}</td>
-                    <td class="inventory-number">{{ p.stock }}</td>
+                    <td class="inventory-number">
+                        {% if p.stock > 0 %}
+                        {{ p.stock }}
+                        {% else %}
+                        <span class="inventory-badge is-sold-out" aria-label="0 en stock, agotado">Agotado</span>
+                        {% endif %}
+                    </td>
                     <td>
                         <div class="inventory-actions">
                             <a class="inventory-edit" href="{{ url_for('product_edit', pid=p.id) }}"
@@ -133,7 +140,7 @@
     <p class="inventory-count" role="status" aria-live="polite" aria-atomic="true" data-user-count>{{ users|length }}
         usuarios</p>
 
-    <div class="inventory-table-wrap" role="region" aria-label="Usuarios del sistema" tabindex="0">
+    <div class="inventory-table-wrap" role="region" aria-label="Usuarios del sistema" tabindex="0" data-user-table-wrap>
         <table id="admin-users-table">
             <caption class="inventory-sr-only">Usuarios registrados en el sistema: nombre, correo, rol, estado y
                 acciones</caption>
@@ -193,7 +200,7 @@
         <h2>No hay coincidencias</h2>
         <p>Prueba otro nombre, correo o cambia los filtros.</p>
     </div>
-
+    
     <dialog class="inventory-delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description"
         data-delete-dialog>
         <h2 id="delete-title">Eliminar registro</h2>
