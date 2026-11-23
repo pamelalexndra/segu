@@ -20,7 +20,7 @@
 
     <h2 class="admin-section-title">Productos Activos</h2>
 
-    <div class="inventory-controls admin-controls-products" data-product-controls>
+    <div class="inventory-controls admin-controls-products" data-product-controls hidden>
         <div>
             <label for="admin-product-search">Buscar producto</label>
             <input id="admin-product-search" type="search" value="{{ q_products|default('') }}"
@@ -94,7 +94,7 @@
 
     <h2 class="admin-section-title admin-section-title--users">Usuarios Registrados</h2>
 
-    <div class="inventory-controls admin-controls-users" data-user-controls>
+    <div class="inventory-controls admin-controls-users" data-user-controls hidden>
         <div>
             <label for="admin-user-search">Buscar usuario</label>
             <input id="admin-user-search" type="search" placeholder="Buscar por nombre o correo..." maxlength="140"

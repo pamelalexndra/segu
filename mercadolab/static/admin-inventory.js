@@ -45,6 +45,17 @@
 
         const cancelBtn = dialog.querySelector('[data-delete-cancel]');
         if (cancelBtn) cancelBtn.addEventListener('click', () => dialog.close());
+
+        dialog.addEventListener('click', (event) => {
+            const rect = dialog.getBoundingClientRect();
+            const isOutside =
+                event.clientX < rect.left ||
+                event.clientX > rect.right ||
+                event.clientY < rect.top ||
+                event.clientY > rect.bottom;
+            if (isOutside) dialog.close();
+        });
+
         dialog.addEventListener('close', () => {
             if (trigger) trigger.focus();
         });
@@ -53,6 +64,7 @@
     const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
 
     // --- FILTRADO DE PRODUCTOS ---
+    const prodControls = root.querySelector('[data-product-controls]');
     const prodSearch = root.querySelector('#admin-product-search');
     const prodStatus = root.querySelector('#admin-product-status');
     const prodCount = root.querySelector('[data-product-count]');
@@ -78,7 +90,7 @@
         if (prodEmpty) prodEmpty.hidden = visible !== 0;
     }
 
-    if (prodSearch && prodStatus) {
+    if (prodControls && prodSearch && prodStatus) {
         prodSearch.addEventListener('input', filterProducts);
         prodStatus.addEventListener('change', filterProducts);
         const prodReset = root.querySelector('[data-product-reset]');
@@ -90,10 +102,12 @@
                 prodSearch.focus();
             });
         }
+        prodControls.hidden = false;
         filterProducts();
     }
 
     // --- FILTRADO DE USUARIOS ---
+    const userControls = root.querySelector('[data-user-controls]');
     const userSearch = root.querySelector('#admin-user-search');
     const userRole = root.querySelector('#admin-user-role');
     const userStatus = root.querySelector('#admin-user-status');
@@ -122,7 +136,7 @@
         if (userEmpty) userEmpty.hidden = visible !== 0;
     }
 
-    if (userSearch && userRole && userStatus) {
+    if (userControls && userSearch && userRole && userStatus) {
         userSearch.addEventListener('input', filterUsers);
         userRole.addEventListener('change', filterUsers);
         userStatus.addEventListener('change', filterUsers);
@@ -136,6 +150,7 @@
                 userSearch.focus();
             });
         }
+        userControls.hidden = false;
         filterUsers();
     }
 })();
