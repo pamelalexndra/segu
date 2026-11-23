@@ -20,6 +20,7 @@
 
     <h2 class="admin-section-title">Productos Activos</h2>
 
+    {% if products %}
     <div class="inventory-controls admin-controls-products" data-product-controls hidden>
         <div>
             <label for="admin-product-search">Buscar producto</label>
@@ -42,6 +43,8 @@
 
     <div class="inventory-table-wrap" role="region" aria-label="Productos de la tienda" tabindex="0">
         <table id="admin-products-table">
+            <caption class="inventory-sr-only">Productos activos de la tienda: pieza, vendedor, precio, stock y acciones
+            </caption>
             <thead>
                 <tr>
                     <th scope="col">Pieza</th>
@@ -91,6 +94,13 @@
         <h2>No hay coincidencias</h2>
         <p>Prueba otro nombre o cambia el filtro de disponibilidad.</p>
     </div>
+    {% else %}
+    <div class="inventory-empty">
+        <h2>Aún no hay productos activos</h2>
+        <p>Crea la primera pieza para que aparezca en el catálogo de la tienda.</p>
+        <a class="button inventory-primary" href="{{ url_for('product_edit') }}">Nuevo producto</a>
+    </div>
+    {% endif %}
 
     <h2 class="admin-section-title admin-section-title--users">Usuarios Registrados</h2>
 
@@ -125,6 +135,8 @@
 
     <div class="inventory-table-wrap" role="region" aria-label="Usuarios del sistema" tabindex="0">
         <table id="admin-users-table">
+            <caption class="inventory-sr-only">Usuarios registrados en el sistema: nombre, correo, rol, estado y
+                acciones</caption>
             <thead>
                 <tr>
                     <th scope="col">Nombre</th>
