@@ -2,6 +2,7 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='admin-inventory.css') }}">
+<script src="{{ url_for('static', filename='admin-inventory.js') }}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -11,20 +12,19 @@
             <h1 id="admin-title">Gestión de la tienda</h1>
             <p>Organiza las piezas y usuarios que dan vida a las colecciones.</p>
         </div>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <div class="admin-heading-actions">
             <a class="button inventory-primary" href="{{ url_for('product_edit') }}">Nuevo producto</a>
             <a class="button inventory-primary" href="{{ url_for('user_edit') }}">Nuevo usuario</a>
         </div>
     </div>
 
-    <h2 style="margin: 40px 0 16px; font-family: var(--font-heading); font-size: 28px; color: var(--inventory-ink);">
-        Productos Activos</h2>
+    <h2 class="admin-section-title">Productos Activos</h2>
 
     <div class="inventory-controls admin-controls-products" data-product-controls>
         <div>
             <label for="admin-product-search">Buscar producto</label>
-            <input id="admin-product-search" type="search" value="{{ q_products|default('') }}" placeholder="Buscar por nombre o vendedor..." maxlength="140"
-                aria-controls="admin-products-table">
+            <input id="admin-product-search" type="search" value="{{ q_products|default('') }}"
+                placeholder="Buscar por nombre o vendedor..." maxlength="140" aria-controls="admin-products-table">
         </div>
         <div>
             <label for="admin-product-status">Disponibilidad</label>
@@ -44,11 +44,11 @@
         <table id="admin-products-table">
             <thead>
                 <tr>
-                    <th scope="col" style="width:36%;">Pieza</th>
-                    <th scope="col" style="width:17%;">Vendedor</th>
-                    <th scope="col" style="width:13%;">Precio</th>
-                    <th scope="col" style="width:9%;">Stock</th>
-                    <th scope="col" style="width:25%;">Acciones</th>
+                    <th scope="col">Pieza</th>
+                    <th scope="col">Vendedor</th>
+                    <th scope="col">Precio</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col">Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -60,9 +60,7 @@
                                 loading="lazy">
                             <span data-product-name>{{ p.name }}</span>
                         </a>
-                        <small
-                            style="display:block; margin-top:4px; margin-left:70px; color:var(--ink-soft); font-weight:normal;">{{
-                            p.category_name }}</small>
+                        <small class="admin-product-category">{{ p.category_name }}</small>
                     </th>
                     <td data-product-seller>{{ p.seller_name }}</td>
                     <td class="inventory-number">{{ p.price|money }}</td>
@@ -94,9 +92,7 @@
         <p>Prueba otro nombre o cambia el filtro de disponibilidad.</p>
     </div>
 
-
-    <h2 style="margin: 56px 0 16px; font-family: var(--font-heading); font-size: 28px; color: var(--inventory-ink);">
-        Usuarios Registrados</h2>
+    <h2 class="admin-section-title admin-section-title--users">Usuarios Registrados</h2>
 
     <div class="inventory-controls admin-controls-users" data-user-controls>
         <div>
@@ -131,11 +127,11 @@
         <table id="admin-users-table">
             <thead>
                 <tr>
-                    <th scope="col" style="width:25%;">Nombre</th>
-                    <th scope="col" style="width:30%;">Correo</th>
-                    <th scope="col" style="width:10%;">Rol</th>
-                    <th scope="col" style="width:13%;">Estado</th>
-                    <th scope="col" style="width:22%;">Acciones</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Correo</th>
+                    <th scope="col">Rol</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -143,11 +139,11 @@
                 <tr data-user-row data-role="{{ user.role }}"
                     data-status="{{ 'active' if user.active else 'deleted' }}">
                     <th scope="row">
-                        <span data-user-name style="font-weight:700;">{{ user.name }}</span>
+                        <span data-user-name class="admin-user-name">{{ user.name }}</span>
                     </th>
                     <td data-user-email>{{ user.email }}</td>
                     <td>
-                        <span style="color: var(--ink-soft);">{{ user.role }}</span>
+                        <span class="admin-user-role">{{ user.role }}</span>
                     </td>
                     <td>
                         <span class="inventory-badge {{ 'is-available' if user.active else 'is-sold-out' }}">{{ 'Activo'
@@ -198,6 +194,4 @@
         </form>
     </dialog>
 </section>
-
-<script src="{{ url_for('static', filename='admin-inventory.js') }}" defer></script>
 {% endblock %}

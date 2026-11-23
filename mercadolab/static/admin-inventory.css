@@ -368,3 +368,79 @@
         padding: 32px 16px;
     }
 }
+
+/* --- Clases de layout y tipografía (reemplazo de estilos inline para CSP) --- */
+.admin-inventory .admin-heading-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.admin-inventory .admin-section-title {
+    margin: 40px 0 16px;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    color: var(--inventory-ink);
+}
+
+.admin-inventory .admin-section-title--users {
+    margin-top: 56px;
+}
+
+.admin-inventory .admin-product-category {
+    display: block;
+    margin-top: 4px;
+    margin-left: 70px;
+    color: var(--ink-soft);
+    font-weight: normal;
+}
+
+.admin-inventory .admin-user-name {
+    font-weight: 700;
+}
+
+.admin-inventory .admin-user-role {
+    color: var(--ink-soft);
+}
+
+/* Anchos de columnas: Tabla de Productos */
+#admin-products-table thead th:nth-child(1) {
+    width: 36%;
+}
+
+#admin-products-table thead th:nth-child(2) {
+    width: 17%;
+}
+
+#admin-products-table thead th:nth-child(3) {
+    width: 13%;
+}
+
+#admin-products-table thead th:nth-child(4) {
+    width: 9%;
+}
+
+#admin-products-table thead th:nth-child(5) {
+    width: 25%;
+}
+
+/* Anchos de columnas: Tabla de Usuarios */
+#admin-users-table thead th:nth-child(1) {
+    width: 25%;
+}
+
+#admin-users-table thead th:nth-child(2) {
+    width: 30%;
+}
+
+#admin-users-table thead th:nth-child(3) {
+    width: 10%;
+}
+
+#admin-users-table thead th:nth-child(4) {
+    width: 13%;
+}
+
+#admin-users-table thead th:nth-child(5) {
+    width: 22%;
+}
