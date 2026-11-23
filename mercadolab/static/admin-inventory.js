@@ -88,8 +88,6 @@
             if (row.hidden) row.querySelectorAll('details[open]').forEach(d => d.open = false);
         });
         if (prodCount) prodCount.textContent = `${visible} de ${prodRows.length} productos`;
-        if (prodEmpty) prodEmpty.hidden = visible !== 0;
-        if (prodCount) prodCount.textContent = `${visible} de ${prodRows.length} productos`;
         if (prodTableWrap) prodTableWrap.hidden = visible === 0;
         if (prodEmpty) prodEmpty.hidden = visible !== 0;
     }
@@ -137,8 +135,6 @@
             if (!row.hidden) visible++;
             if (row.hidden) row.querySelectorAll('details[open]').forEach(d => d.open = false);
         });
-        if (userCount) userCount.textContent = `${visible} de ${userRows.length} usuarios`;
-        if (userEmpty) userEmpty.hidden = visible !== 0;
         if (userCount) userCount.textContent = `${visible} de ${userRows.length} usuarios`;
         if (userTableWrap) userTableWrap.hidden = visible === 0;
         if (userEmpty) userEmpty.hidden = visible !== 0;
