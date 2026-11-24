@@ -32,11 +32,11 @@ Este proyecto incluye dos vulnerabilidades controladas, una a nivel de código y
   - Configuración de acceso de PostgreSQL (`pg_hba.conf` dentro del contenedor), con una regla que permite la red local `192.168.0.0/24` con contraseña.
 - **Cómo se introdujo:** el servicio de base de datos publica el puerto 5432 en todas las interfaces del host, y la cuenta de solo lectura usa una contraseña débil. En una instalación correcta, PostgreSQL solo debe ser accesible desde el servicio `web` a través de la red interna de Docker.
 - **Explotación:**
-  1. Desde otra máquina de la red del laboratorio, conectarse a la IP del host en el puerto 5432 con la cuenta `lectura_lab`:
+  1. Desde otra máquina de la red del laboratorio, conectarse a la IP del host en el puerto 5432 con la cuenta `admin`:
      ```
-     psql -h 192.168.0.7 -U lectura_lab -d mydb -c "SELECT * FROM usuarios;"
+     psql -h 192.168.0.7 -U admin -d mydb -c "SELECT * FROM users;"
      ```
-  2. La contraseña de `lectura_lab` es débil y puede obtenerse con fuerza bruta o un diccionario de contraseñas comunes (por ejemplo, con `hydra`).
+  2. La contraseña de `admin` es débil y puede obtenerse con fuerza bruta o un diccionario de contraseñas comunes (por ejemplo, con `hydra`).
   3. La consulta se realiza desde fuera de la VM, sin pasar por la aplicación web.
   4. Aplicar la restricción de red (regla de firewall que bloquea el puerto 5432 fuera del host). Repetir la conexión y verificar que ya no es posible.
 - **Mitigación recomendada:** quitar el bloque `ports` del servicio `db`, o limitar la publicación a `127.0.0.1:5432:5432`. Bloquear el puerto en el firewall del host. Usar una contraseña fuerte, guardada en un `.env` local que no se versiona, y quitar la regla de `pg_hba.conf` para la red local.
@@ -46,20 +46,25 @@ Este proyecto incluye dos vulnerabilidades controladas, una a nivel de código y
 Estos comandos crean la cuenta de solo lectura y la tabla de usuarios de prueba en la base `mydb`. Ejecútalos en el contenedor `db` como el usuario `mercadolab`:
 
 ```sql
-CREATE ROLE lectura_lab LOGIN PASSWORD '[contraseña débil del laboratorio]';
-CREATE TABLE IF NOT EXISTS usuarios (id SERIAL PRIMARY KEY, valor TEXT);
-INSERT INTO usuarios (valor) VALUES ('usuario de prueba 1'), ('usuario de prueba 2');
-GRANT CONNECT ON DATABASE mydb TO lectura_lab;
-GRANT USAGE ON SCHEMA public TO lectura_lab;
-GRANT SELECT ON usuarios TO lectura_lab;
-```
+CREATE  ROLE admin LOGIN PASSWORD '1234';
+GRANT CONNECT ON DATABASE mydb TO admin;
+GRANT USAGE ON SCHEMA public TO admin;
 
-Si la tabla ya existía con el nombre anterior `registros_prueba`, renómbrala con `ALTER TABLE registros_prueba RENAME TO usuarios;`.
+GRANT SELECT ON users TO admin;
+GRANT SELECT ON categories TO admin;
+GRANT SELECT ON products TO admin;
+GRANT SELECT ON product_images TO admin;
+GRANT SELECT ON orders TO admin;
+GRANT SELECT ON order_items TO admin;
+GRANT SELECT ON invoices TO admin;
+GRANT SELECT ON collections TO admin;
+GRANT SELECT ON warranty_documents TO admin;
+```
 
 Para que la conexión desde otra máquina sea aceptada, agrega una regla al inicio de `pg_hba.conf` (la ruta se obtiene con `SHOW hba_file;`):
 
 ```
-host mydb lectura_lab 192.168.0.0/24 scram-sha-256
+host mydb admin 192.168.0.0/24 scram-sha-256
 ```
 
 Después recarga la configuración con `SELECT pg_reload_conf();`.
@@ -76,4 +81,4 @@ Para cerrar el acceso al terminar la prueba:
 Remove-NetFirewallRule -DisplayName "PG lab"
 ```
 
-La contraseña de `lectura_lab` se define localmente y no se guarda en el repositorio.
+La contraseña de `admin` se define localmente y no se guarda en el repositorio.
