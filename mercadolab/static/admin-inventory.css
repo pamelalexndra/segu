@@ -430,11 +430,11 @@
 }
 
 #admin-users-table thead th:nth-child(2) {
-    width: 30%;
+    width: 27%;
 }
 
 #admin-users-table thead th:nth-child(3) {
-    width: 10%;
+    width: 13%;
 }
 
 #admin-users-table thead th:nth-child(4) {
@@ -466,4 +466,46 @@
 
 .admin-inventory [data-user-email] {
     overflow-wrap: anywhere;
+}
+
+/* --- Mejoras estéticas de tablas y roles --- */
+.admin-inventory .inventory-table-wrap {
+    box-shadow: 0 2px 8px rgb(24 29 45 / 4%);
+}
+
+.admin-inventory thead th {
+    background: var(--sage, var(--ivory));
+    color: var(--inventory-ink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--line);
+}
+
+.admin-inventory tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.admin-inventory tbody tr:hover {
+    background-color: #f7faf8;
+}
+
+.admin-inventory .admin-role-badge {
+    font-size: 12px;
+}
+
+.admin-inventory .role-admin {
+    background: #e4f0ec;
+    color: #1c5443;
+}
+
+.admin-inventory .role-seller {
+    background: #f6efe2;
+    color: #7a5418;
+}
+
+.admin-inventory .role-buyer {
+    background: #eef1f0;
+    color: #4a5552;
 }

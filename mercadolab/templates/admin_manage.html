@@ -166,7 +166,8 @@
                     </th>
                     <td data-user-email>{{ user.email }}</td>
                     <td>
-                        <span class="admin-user-role">{{ role_labels.get(user.role, user.role) }}</span>
+                        <span class="inventory-badge admin-role-badge role-{{ user.role }}">{{
+                            role_labels.get(user.role, user.role) }}</span>
                     </td>
                     <td>
                         <span class="inventory-badge {{ 'is-available' if user.active else 'is-sold-out' }}">{{ 'Activo'
@@ -200,7 +201,7 @@
         <h2>No hay coincidencias</h2>
         <p>Prueba otro nombre, correo o cambia los filtros.</p>
     </div>
-    
+
     <dialog class="inventory-delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description"
         data-delete-dialog>
         <h2 id="delete-title">Eliminar registro</h2>
