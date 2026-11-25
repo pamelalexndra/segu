@@ -33,7 +33,7 @@
         data-tab-panel="products">
         <h2 class="admin-section-title">Productos Activos</h2>
 
-        {% if products %}
+        {% if products or q_products %}
         <div class="inventory-controls admin-controls-products" data-product-controls hidden>
             <div>
                 <label for="admin-product-search">Buscar producto</label>
