@@ -2,10 +2,120 @@
     'use strict';
     const root = document.querySelector('[data-admin-inventory]');
     if (!root) return;
+    // PESTAÑAS (TABS)
+    const tabList = root.querySelector('[data-admin-tabs]');
+    const tabs = Array.from(root.querySelectorAll('[data-tab-target]'));
+    const panels = Array.from(root.querySelectorAll('[data-tab-panel]'));
+
+    if (tabList && tabs.length && panels.length) {
+        const STORAGE_KEY = 'admin-active-tab';
+
+        function activateTab(target, persist = true) {
+            const valid = panels.some((p) => p.dataset.tabPanel === target);
+            const active = valid ? target : 'products';
+
+            tabs.forEach((tab) => {
+                const isSelected = tab.dataset.tabTarget === active;
+                tab.setAttribute('aria-selected', String(isSelected));
+            });
+
+            panels.forEach((panel) => {
+                panel.hidden = panel.dataset.tabPanel !== active;
+            });
+
+            if (persist) {
+                try {
+                    sessionStorage.setItem(STORAGE_KEY, active);
+                } catch (_) { /* ignore */ }
+                const hash = active === 'users' ? '#usuarios' : '#productos';
+                if (window.location.hash !== hash) {
+                    history.replaceState(null, '', hash);
+                }
+            }
+        }
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => activateTab(tab.dataset.tabTarget));
+        });
+
+        let initial = 'products';
+        if (window.location.hash === '#usuarios') {
+            initial = 'users';
+        } else if (window.location.hash === '#productos') {
+            initial = 'products';
+        } else {
+            try {
+                initial = sessionStorage.getItem(STORAGE_KEY) || 'products';
+            } catch (_) { /* ignore */ }
+        }
+
+        tabList.hidden = false;
+        activateTab(initial, false);
+    }
+
+    // MODAL DE ELIMINACIÓN 
+    const dialog = root.querySelector('[data-delete-dialog]');
+    if (dialog && typeof dialog.showModal === 'function') {
+        const form = dialog.querySelector('[data-delete-form]');
+        const titleEl = dialog.querySelector('#delete-title');
+        const descEl = dialog.querySelector('#delete-description');
+        const nameEl = dialog.querySelector('[data-delete-name]');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        let trigger;
+
+        root.querySelectorAll('[data-delete-open]').forEach((button) => {
+            const row = button.closest('[data-product-row], [data-user-row]');
+            if (!row) return;
+            const fallback = row.querySelector('[data-delete-fallback]');
+            if (!fallback) return;
+
+            button.hidden = false;
+            fallback.hidden = true;
+
+            button.addEventListener('click', () => {
+                trigger = button;
+                const isUser = row.hasAttribute('data-user-row');
+
+                form.action = fallback.querySelector('form').action;
+                nameEl.textContent = isUser
+                    ? row.querySelector('[data-user-name]').textContent
+                    : row.querySelector('[data-product-name]').textContent;
+
+                if (titleEl) titleEl.textContent = isUser ? 'Eliminar usuario' : 'Eliminar producto';
+                if (descEl) {
+                    descEl.textContent = isUser
+                        ? 'La cuenta dejará de estar activa en el sistema y sus productos también se desactivarán. Los datos históricos se conservan.'
+                        : 'El producto dejará de mostrarse en el catálogo. Las facturas históricas se conservan con sus datos originales.';
+                }
+                if (submitBtn) submitBtn.textContent = isUser ? 'Eliminar usuario' : 'Eliminar producto';
+
+                dialog.showModal();
+            });
+        });
+
+        const cancelBtn = dialog.querySelector('[data-delete-cancel]');
+        if (cancelBtn) cancelBtn.addEventListener('click', () => dialog.close());
+
+        dialog.addEventListener('click', (event) => {
+            const rect = dialog.getBoundingClientRect();
+            const isOutside =
+                event.clientX < rect.left ||
+                event.clientX > rect.right ||
+                event.clientY < rect.top ||
+                event.clientY > rect.bottom;
+            if (isOutside) dialog.close();
+        });
+
+        dialog.addEventListener('close', () => {
+            if (trigger) trigger.focus();
+        });
+    }
 
     const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
 
-    // --- FILTRADO DE PRODUCTOS ---
+    // FILTRADO DE PRODUCTOS
+    const prodTableWrap = root.querySelector('[data-product-table-wrap]');
+    const prodControls = root.querySelector('[data-product-controls]');
     const prodSearch = root.querySelector('#admin-product-search');
     const prodStatus = root.querySelector('#admin-product-status');
     const prodCount = root.querySelector('[data-product-count]');
@@ -28,10 +138,11 @@
             if (row.hidden) row.querySelectorAll('details[open]').forEach(d => d.open = false);
         });
         if (prodCount) prodCount.textContent = `${visible} de ${prodRows.length} productos`;
+        if (prodTableWrap) prodTableWrap.hidden = visible === 0;
         if (prodEmpty) prodEmpty.hidden = visible !== 0;
     }
 
-    if (prodSearch && prodStatus) {
+    if (prodControls && prodSearch && prodStatus) {
         prodSearch.addEventListener('input', filterProducts);
         prodStatus.addEventListener('change', filterProducts);
         const prodReset = root.querySelector('[data-product-reset]');
@@ -43,13 +154,16 @@
                 prodSearch.focus();
             });
         }
+        prodControls.hidden = false;
         filterProducts();
     }
 
-    // --- FILTRADO DE USUARIOS ---
+    // FILTRADO DE USUARIOS
+    const userTableWrap = root.querySelector('[data-user-table-wrap]');
+    const userControls = root.querySelector('[data-user-controls]');
     const userSearch = root.querySelector('#admin-user-search');
     const userRole = root.querySelector('#admin-user-role');
-    const userStatus = root.querySelector('#admin-user-role') ? root.querySelector('#admin-user-status') : null;
+    const userStatus = root.querySelector('#admin-user-status');
     const userCount = root.querySelector('[data-user-count]');
     const userEmpty = root.querySelector('[data-user-no-results]');
     const userRows = Array.from(root.querySelectorAll('[data-user-row]'), (row) => ({
@@ -72,10 +186,11 @@
             if (row.hidden) row.querySelectorAll('details[open]').forEach(d => d.open = false);
         });
         if (userCount) userCount.textContent = `${visible} de ${userRows.length} usuarios`;
+        if (userTableWrap) userTableWrap.hidden = visible === 0;
         if (userEmpty) userEmpty.hidden = visible !== 0;
     }
 
-    if (userSearch && userRole && userStatus) {
+    if (userControls && userSearch && userRole && userStatus) {
         userSearch.addEventListener('input', filterUsers);
         userRole.addEventListener('change', filterUsers);
         userStatus.addEventListener('change', filterUsers);
@@ -89,6 +204,7 @@
                 userSearch.focus();
             });
         }
+        userControls.hidden = false;
         filterUsers();
     }
 })();

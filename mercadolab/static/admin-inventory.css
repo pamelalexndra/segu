@@ -368,3 +368,200 @@
         padding: 32px 16px;
     }
 }
+
+/* --- Clases de layout y tipografía (reemplazo de estilos inline para CSP) --- */
+.admin-inventory .admin-heading-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.admin-inventory .admin-section-title {
+    margin: 40px 0 16px;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    color: var(--inventory-ink);
+}
+
+.admin-inventory .admin-section-title--users {
+    margin-top: 56px;
+}
+
+.admin-inventory .admin-product-category {
+    display: block;
+    margin-top: 4px;
+    margin-left: 70px;
+    color: var(--ink-soft);
+    font-weight: normal;
+}
+
+.admin-inventory .admin-user-name {
+    font-weight: 700;
+}
+
+.admin-inventory .admin-user-role {
+    color: var(--ink-soft);
+}
+
+/* Anchos de columnas: Tabla de Productos */
+#admin-products-table thead th:nth-child(1) {
+    width: 33%;
+}
+
+#admin-products-table thead th:nth-child(2) {
+    width: 16%;
+}
+
+#admin-products-table thead th:nth-child(3) {
+    width: 13%;
+}
+
+#admin-products-table thead th:nth-child(4) {
+    width: 14%;
+}
+
+#admin-products-table thead th:nth-child(5) {
+    width: 24%;
+}
+
+/* Anchos de columnas: Tabla de Usuarios */
+#admin-users-table thead th:nth-child(1) {
+    width: 25%;
+}
+
+#admin-users-table thead th:nth-child(2) {
+    width: 27%;
+}
+
+#admin-users-table thead th:nth-child(3) {
+    width: 13%;
+}
+
+#admin-users-table thead th:nth-child(4) {
+    width: 13%;
+}
+
+#admin-users-table thead th:nth-child(5) {
+    width: 22%;
+}
+
+.admin-inventory .inventory-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.admin-inventory .admin-user-self {
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 500;
+    margin-left: 4px;
+}
+
+.admin-inventory [data-user-email] {
+    overflow-wrap: anywhere;
+}
+
+/* --- Mejoras estéticas de tablas y roles --- */
+.admin-inventory .inventory-table-wrap {
+    box-shadow: 0 2px 8px rgb(24 29 45 / 4%);
+}
+
+.admin-inventory thead th {
+    background: var(--sage, var(--ivory));
+    color: var(--inventory-ink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--line);
+}
+
+.admin-inventory tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.admin-inventory tbody tr:hover {
+    background-color: #f7faf8;
+}
+
+.admin-inventory .admin-role-badge {
+    font-size: 12px;
+}
+
+.admin-inventory .role-admin {
+    background: #e4f0ec;
+    color: #1c5443;
+}
+
+.admin-inventory .role-seller {
+    background: #f6efe2;
+    color: #7a5418;
+}
+
+.admin-inventory .role-buyer {
+    background: #eef1f0;
+    color: #4a5552;
+}
+
+/* --- Pestañas de navegación rápida --- */
+.admin-inventory .admin-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 2px solid var(--line);
+    margin-bottom: 24px;
+}
+
+.admin-inventory .admin-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    margin-bottom: -2px;
+    background: transparent;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-inventory .admin-tab:hover {
+    color: var(--inventory-ink);
+}
+
+.admin-inventory .admin-tab[aria-selected="true"] {
+    color: var(--inventory-accent);
+    border-bottom-color: var(--inventory-accent);
+}
+
+.admin-inventory .admin-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--ivory);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-inventory .admin-tab[aria-selected="true"] .admin-tab-count {
+    background: #e4f0ec;
+    color: var(--inventory-accent);
+}
+
+.admin-inventory .admin-tab-panel .admin-section-title {
+    margin-top: 8px;
+}
