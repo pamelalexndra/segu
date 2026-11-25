@@ -2,6 +2,56 @@
     'use strict';
     const root = document.querySelector('[data-admin-inventory]');
     if (!root) return;
+    // PESTAÑAS (TABS)
+    const tabList = root.querySelector('[data-admin-tabs]');
+    const tabs = Array.from(root.querySelectorAll('[data-tab-target]'));
+    const panels = Array.from(root.querySelectorAll('[data-tab-panel]'));
+
+    if (tabList && tabs.length && panels.length) {
+        const STORAGE_KEY = 'admin-active-tab';
+
+        function activateTab(target, persist = true) {
+            const valid = panels.some((p) => p.dataset.tabPanel === target);
+            const active = valid ? target : 'products';
+
+            tabs.forEach((tab) => {
+                const isSelected = tab.dataset.tabTarget === active;
+                tab.setAttribute('aria-selected', String(isSelected));
+            });
+
+            panels.forEach((panel) => {
+                panel.hidden = panel.dataset.tabPanel !== active;
+            });
+
+            if (persist) {
+                try {
+                    sessionStorage.setItem(STORAGE_KEY, active);
+                } catch (_) { /* ignore */ }
+                const hash = active === 'users' ? '#usuarios' : '#productos';
+                if (window.location.hash !== hash) {
+                    history.replaceState(null, '', hash);
+                }
+            }
+        }
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => activateTab(tab.dataset.tabTarget));
+        });
+
+        let initial = 'products';
+        if (window.location.hash === '#usuarios') {
+            initial = 'users';
+        } else if (window.location.hash === '#productos') {
+            initial = 'products';
+        } else {
+            try {
+                initial = sessionStorage.getItem(STORAGE_KEY) || 'products';
+            } catch (_) { /* ignore */ }
+        }
+
+        tabList.hidden = false;
+        activateTab(initial, false);
+    }
 
     // MODAL DE ELIMINACIÓN 
     const dialog = root.querySelector('[data-delete-dialog]');

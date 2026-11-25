@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-
+<h2 class="admin-section-title">Productos Activos</h2>
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='admin-inventory.css') }}">
 <script src="{{ url_for('static', filename='admin-inventory.js') }}" defer></script>
@@ -18,188 +18,212 @@
         </div>
     </div>
 
-    <h2 class="admin-section-title">Productos Activos</h2>
-
-    {% if products %}
-    <div class="inventory-controls admin-controls-products" data-product-controls hidden>
-        <div>
-            <label for="admin-product-search">Buscar producto</label>
-            <input id="admin-product-search" type="search" value="{{ q_products|default('') }}"
-                placeholder="Buscar por nombre o vendedor..." maxlength="140" aria-controls="admin-products-table">
-        </div>
-        <div>
-            <label for="admin-product-status">Disponibilidad</label>
-            <select id="admin-product-status" aria-controls="admin-products-table">
-                <option value="all">Todos los productos</option>
-                <option value="available">Disponibles</option>
-                <option value="sold-out">Agotados</option>
-            </select>
-        </div>
-        <button type="button" class="inventory-reset" data-product-reset>Limpiar filtros</button>
+    <div class="admin-tabs" role="tablist" aria-label="Secciones de gestión" data-admin-tabs hidden>
+        <button type="button" class="admin-tab" role="tab" id="tab-products" aria-selected="true"
+            aria-controls="panel-products" data-tab-target="products">
+            Productos <span class="admin-tab-count">{{ products|length }}</span>
+        </button>
+        <button type="button" class="admin-tab" role="tab" id="tab-users" aria-selected="false"
+            aria-controls="panel-users" data-tab-target="users">
+            Usuarios <span class="admin-tab-count">{{ users|length }}</span>
+        </button>
     </div>
 
-    <p class="inventory-count" role="status" aria-live="polite" aria-atomic="true" data-product-count>{{ products|length
-        }} productos</p>
+    <div id="panel-products" class="admin-tab-panel" role="tabpanel" aria-labelledby="tab-products"
+        data-tab-panel="products">
+        <h2 class="admin-section-title">Productos Activos</h2>
 
-    <div class="inventory-table-wrap" role="region" aria-label="Productos de la tienda" tabindex="0"
-        data-product-table-wrap>
-        <table id="admin-products-table">
-            <caption class="inventory-sr-only">Productos activos de la tienda: pieza, vendedor, precio, stock y acciones
-            </caption>
-            <thead>
-                <tr>
-                    <th scope="col">Pieza</th>
-                    <th scope="col">Vendedor</th>
-                    <th scope="col">Precio</th>
-                    <th scope="col">Stock</th>
-                    <th scope="col">Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for p in products %}
-                <tr data-product-row data-availability="{{ 'available' if p.stock > 0 else 'sold-out' }}">
-                    <th scope="row">
-                        <a class="inventory-product" href="{{ url_for('product', pid=p.id) }}">
-                            <img src="{{ url_for('product_image', pid=p.id) }}" alt="" width="56" height="56"
-                                loading="lazy">
-                            <span data-product-name>{{ p.name }}</span>
-                        </a>
-                        <small class="admin-product-category">{{ p.category_name }}</small>
-                    </th>
-                    <td data-product-seller>{{ p.seller_name }}</td>
-                    <td class="inventory-number">{{ p.price|money }}</td>
-                    <td class="inventory-number">
-                        {% if p.stock > 0 %}
-                        {{ p.stock }}
-                        {% else %}
-                        <span class="inventory-badge is-sold-out" aria-label="0 en stock, agotado">Agotado</span>
-                        {% endif %}
-                    </td>
-                    <td>
-                        <div class="inventory-actions">
-                            <a class="inventory-edit" href="{{ url_for('product_edit', pid=p.id) }}"
-                                aria-label="Editar {{ p.name }}">Editar</a>
-                            <button type="button" class="inventory-delete" data-delete-open hidden
-                                aria-label="Eliminar {{ p.name }}">Eliminar</button>
-                            <details data-delete-fallback>
-                                <summary aria-label="Eliminar {{ p.name }}">Eliminar</summary>
-                                <form method="post" action="{{ url_for('product_delete', pid=p.id) }}">
-                                    <input type="hidden" name="csrf" value="{{ csrf() }}">
-                                    <label><input type="checkbox" name="confirm" value="yes" required> Confirmo eliminar
-                                        {{ p.name }}</label>
-                                    <button class="danger">Eliminar producto</button>
-                                </form>
-                            </details>
-                        </div>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-    <div class="inventory-empty" data-product-no-results hidden>
-        <h2>No hay coincidencias</h2>
-        <p>Prueba otro nombre o cambia el filtro de disponibilidad.</p>
-    </div>
-    {% else %}
-    <div class="inventory-empty">
-        <h2>Aún no hay productos activos</h2>
-        <p>Crea la primera pieza para que aparezca en el catálogo de la tienda.</p>
-        <a class="button inventory-primary" href="{{ url_for('product_edit') }}">Nuevo producto</a>
-    </div>
-    {% endif %}
-
-    <h2 class="admin-section-title admin-section-title--users">Usuarios Registrados</h2>
-
-    <div class="inventory-controls admin-controls-users" data-user-controls hidden>
-        <div>
-            <label for="admin-user-search">Buscar usuario</label>
-            <input id="admin-user-search" type="search" placeholder="Buscar por nombre o correo..." maxlength="140"
-                aria-controls="admin-users-table">
+        {% if products %}
+        <div class="inventory-controls admin-controls-products" data-product-controls hidden>
+            <div>
+                <label for="admin-product-search">Buscar producto</label>
+                <input id="admin-product-search" type="search" value="{{ q_products|default('') }}"
+                    placeholder="Buscar por nombre o vendedor..." maxlength="140" aria-controls="admin-products-table">
+            </div>
+            <div>
+                <label for="admin-product-status">Disponibilidad</label>
+                <select id="admin-product-status" aria-controls="admin-products-table">
+                    <option value="all">Todos los productos</option>
+                    <option value="available">Disponibles</option>
+                    <option value="sold-out">Agotados</option>
+                </select>
+            </div>
+            <button type="button" class="inventory-reset" data-product-reset>Limpiar filtros</button>
         </div>
-        <div>
-            <label for="admin-user-role">Rol</label>
-            <select id="admin-user-role" aria-controls="admin-users-table">
-                <option value="all">Todos los roles</option>
-                <option value="buyer">Comprador</option>
-                <option value="seller">Vendedor</option>
-                <option value="admin">Admin</option>
-            </select>
-        </div>
-        <div>
-            <label for="admin-user-status">Estado</label>
-            <select id="admin-user-status" aria-controls="admin-users-table">
-                <option value="all">Todos los estados</option>
-                <option value="active">Activo</option>
-                <option value="deleted">Eliminado</option>
-            </select>
-        </div>
-        <button type="button" class="inventory-reset" data-user-reset>Limpiar filtros</button>
-    </div>
 
-    <p class="inventory-count" role="status" aria-live="polite" aria-atomic="true" data-user-count>{{ users|length }}
-        usuarios</p>
+        <p class="inventory-count" role="status" aria-live="polite" aria-atomic="true" data-product-count>{{
+            products|length
+            }} productos</p>
 
-    <div class="inventory-table-wrap" role="region" aria-label="Usuarios del sistema" tabindex="0" data-user-table-wrap>
-        <table id="admin-users-table">
-            <caption class="inventory-sr-only">Usuarios registrados en el sistema: nombre, correo, rol, estado y
-                acciones</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Nombre</th>
-                    <th scope="col">Correo</th>
-                    <th scope="col">Rol</th>
-                    <th scope="col">Estado</th>
-                    <th scope="col">Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% set role_labels = {'buyer': 'Comprador', 'seller': 'Vendedor', 'admin': 'Admin'} %}
-                {% for user in users %}
-                <tr data-user-row data-role="{{ user.role }}"
-                    data-status="{{ 'active' if user.active else 'deleted' }}">
-                    <th scope="row">
-                        <span data-user-name class="admin-user-name">{{ user.name }}</span>
-                        {% if g.user and user.id == g.user.id %}
-                        <span class="admin-user-self">(Tú)</span>
-                        {% endif %}
-                    </th>
-                    <td data-user-email>{{ user.email }}</td>
-                    <td>
-                        <span class="inventory-badge admin-role-badge role-{{ user.role }}">{{
-                            role_labels.get(user.role, user.role) }}</span>
-                    </td>
-                    <td>
-                        <span class="inventory-badge {{ 'is-available' if user.active else 'is-sold-out' }}">{{ 'Activo'
-                            if user.active else 'Eliminado' }}</span>
-                    </td>
-                    <td>
-                        <div class="inventory-actions">
-                            <a class="inventory-edit" href="{{ url_for('user_edit', uid=user.id) }}"
-                                aria-label="Editar usuario {{ user.name }}">Editar</a>
-                            {% if user.active and (not g.user or user.id != g.user.id) %}
-                            <button type="button" class="inventory-delete" data-delete-open hidden
-                                aria-label="Eliminar usuario {{ user.name }}">Eliminar</button>
-                            <details data-delete-fallback>
-                                <summary aria-label="Eliminar usuario {{ user.name }}">Eliminar</summary>
-                                <form method="post" action="{{ url_for('user_delete', uid=user.id) }}">
-                                    <input type="hidden" name="csrf" value="{{ csrf() }}">
-                                    <label><input type="checkbox" name="confirm" value="yes" required> Confirmo eliminar
-                                        {{ user.name }}</label>
-                                    <button class="danger">Eliminar usuario</button>
-                                </form>
-                            </details>
+        <div class="inventory-table-wrap" role="region" aria-label="Productos de la tienda" tabindex="0"
+            data-product-table-wrap>
+            <table id="admin-products-table">
+                <caption class="inventory-sr-only">Productos activos de la tienda: pieza, vendedor, precio, stock y
+                    acciones
+                </caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Pieza</th>
+                        <th scope="col">Vendedor</th>
+                        <th scope="col">Precio</th>
+                        <th scope="col">Stock</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in products %}
+                    <tr data-product-row data-availability="{{ 'available' if p.stock > 0 else 'sold-out' }}">
+                        <th scope="row">
+                            <a class="inventory-product" href="{{ url_for('product', pid=p.id) }}">
+                                <img src="{{ url_for('product_image', pid=p.id) }}" alt="" width="56" height="56"
+                                    loading="lazy">
+                                <span data-product-name>{{ p.name }}</span>
+                            </a>
+                            <small class="admin-product-category">{{ p.category_name }}</small>
+                        </th>
+                        <td data-product-seller>{{ p.seller_name }}</td>
+                        <td class="inventory-number">{{ p.price|money }}</td>
+                        <td class="inventory-number">
+                            {% if p.stock > 0 %}
+                            {{ p.stock }}
+                            {% else %}
+                            <span class="inventory-badge is-sold-out" aria-label="0 en stock, agotado">Agotado</span>
                             {% endif %}
-                        </div>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                        </td>
+                        <td>
+                            <div class="inventory-actions">
+                                <a class="inventory-edit" href="{{ url_for('product_edit', pid=p.id) }}"
+                                    aria-label="Editar {{ p.name }}">Editar</a>
+                                <button type="button" class="inventory-delete" data-delete-open hidden
+                                    aria-label="Eliminar {{ p.name }}">Eliminar</button>
+                                <details data-delete-fallback>
+                                    <summary aria-label="Eliminar {{ p.name }}">Eliminar</summary>
+                                    <form method="post" action="{{ url_for('product_delete', pid=p.id) }}">
+                                        <input type="hidden" name="csrf" value="{{ csrf() }}">
+                                        <label><input type="checkbox" name="confirm" value="yes" required> Confirmo
+                                            eliminar
+                                            {{ p.name }}</label>
+                                        <button class="danger">Eliminar producto</button>
+                                    </form>
+                                </details>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="inventory-empty" data-product-no-results hidden>
+            <h2>No hay coincidencias</h2>
+            <p>Prueba otro nombre o cambia el filtro de disponibilidad.</p>
+        </div>
+        {% else %}
+        <div class="inventory-empty">
+            <h2>Aún no hay productos activos</h2>
+            <p>Crea la primera pieza para que aparezca en el catálogo de la tienda.</p>
+            <a class="button inventory-primary" href="{{ url_for('product_edit') }}">Nuevo producto</a>
+        </div>
+        {% endif %}
     </div>
-    <div class="inventory-empty" data-user-no-results hidden>
-        <h2>No hay coincidencias</h2>
-        <p>Prueba otro nombre, correo o cambia los filtros.</p>
+
+
+    <div id="panel-users" class="admin-tab-panel" role="tabpanel" aria-labelledby="tab-users" data-tab-panel="users">
+        <h2 class="admin-section-title admin-section-title--users">Usuarios Registrados</h2>
+
+        <div class="inventory-controls admin-controls-users" data-user-controls hidden>
+            <div>
+                <label for="admin-user-search">Buscar usuario</label>
+                <input id="admin-user-search" type="search" placeholder="Buscar por nombre o correo..." maxlength="140"
+                    aria-controls="admin-users-table">
+            </div>
+            <div>
+                <label for="admin-user-role">Rol</label>
+                <select id="admin-user-role" aria-controls="admin-users-table">
+                    <option value="all">Todos los roles</option>
+                    <option value="buyer">Comprador</option>
+                    <option value="seller">Vendedor</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div>
+                <label for="admin-user-status">Estado</label>
+                <select id="admin-user-status" aria-controls="admin-users-table">
+                    <option value="all">Todos los estados</option>
+                    <option value="active">Activo</option>
+                    <option value="deleted">Eliminado</option>
+                </select>
+            </div>
+            <button type="button" class="inventory-reset" data-user-reset>Limpiar filtros</button>
+        </div>
+
+        <p class="inventory-count" role="status" aria-live="polite" aria-atomic="true" data-user-count>{{ users|length
+            }}
+            usuarios</p>
+
+        <div class="inventory-table-wrap" role="region" aria-label="Usuarios del sistema" tabindex="0"
+            data-user-table-wrap>
+            <table id="admin-users-table">
+                <caption class="inventory-sr-only">Usuarios registrados en el sistema: nombre, correo, rol, estado y
+                    acciones</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Correo</th>
+                        <th scope="col">Rol</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% set role_labels = {'buyer': 'Comprador', 'seller': 'Vendedor', 'admin': 'Admin'} %}
+                    {% for user in users %}
+                    <tr data-user-row data-role="{{ user.role }}"
+                        data-status="{{ 'active' if user.active else 'deleted' }}">
+                        <th scope="row">
+                            <span data-user-name class="admin-user-name">{{ user.name }}</span>
+                            {% if g.user and user.id == g.user.id %}
+                            <span class="admin-user-self">(Tú)</span>
+                            {% endif %}
+                        </th>
+                        <td data-user-email>{{ user.email }}</td>
+                        <td>
+                            <span class="inventory-badge admin-role-badge role-{{ user.role }}">{{
+                                role_labels.get(user.role, user.role) }}</span>
+                        </td>
+                        <td>
+                            <span class="inventory-badge {{ 'is-available' if user.active else 'is-sold-out' }}">{{
+                                'Activo'
+                                if user.active else 'Eliminado' }}</span>
+                        </td>
+                        <td>
+                            <div class="inventory-actions">
+                                <a class="inventory-edit" href="{{ url_for('user_edit', uid=user.id) }}"
+                                    aria-label="Editar usuario {{ user.name }}">Editar</a>
+                                {% if user.active and (not g.user or user.id != g.user.id) %}
+                                <button type="button" class="inventory-delete" data-delete-open hidden
+                                    aria-label="Eliminar usuario {{ user.name }}">Eliminar</button>
+                                <details data-delete-fallback>
+                                    <summary aria-label="Eliminar usuario {{ user.name }}">Eliminar</summary>
+                                    <form method="post" action="{{ url_for('user_delete', uid=user.id) }}">
+                                        <input type="hidden" name="csrf" value="{{ csrf() }}">
+                                        <label><input type="checkbox" name="confirm" value="yes" required> Confirmo
+                                            eliminar
+                                            {{ user.name }}</label>
+                                        <button class="danger">Eliminar usuario</button>
+                                    </form>
+                                </details>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="inventory-empty" data-user-no-results hidden>
+            <h2>No hay coincidencias</h2>
+            <p>Prueba otro nombre, correo o cambia los filtros.</p>
+        </div>
     </div>
 
     <dialog class="inventory-delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description"
