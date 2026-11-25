@@ -67,7 +67,6 @@
                         <div class="inventory-actions">
                             <a class="inventory-edit" href="{{ url_for('product_edit', pid=p.id) }}"
                                 aria-label="Editar {{ p.name }}">Editar</a>
-                            {% if user.active %}
                             <button type="button" class="inventory-delete" data-delete-open hidden
                                 aria-label="Eliminar {{ p.name }}">Eliminar</button>
                             <details data-delete-fallback>
@@ -79,7 +78,6 @@
                                     <button class="danger">Eliminar producto</button>
                                 </form>
                             </details>
-                            {% endif %}
                         </div>
                     </td>
                 </tr>
