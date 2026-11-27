@@ -33,6 +33,6 @@
 </section>
 <section>
   <h2>Historial de compras</h2>{% for order in orders %}<p><a
-      href="{{ url_for('invoice',iid=order.invoice_id) }}">Factura #{{ order.invoice_id }} · {{ order.created_at }} · {{
+      href="{{ url_for('invoice',iid=order.invoice_id) }}">Factura #{{ order.invoice_id }} · {{ order.created_at.strftime('%d/%m/%Y') }} · {{
       order.total|money }}</a></p>{% else %}<p>Aquí aparecerán tus próximas compras.</p>{% endfor %}
 </section>{% endblock %}
