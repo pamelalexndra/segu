@@ -4,6 +4,10 @@
   color: var(--inventory-ink);
   margin: 40px 0 56px;
 }
+.inventory-dialog-open,
+.inventory-dialog-open body {
+  overflow: hidden;
+}
 .seller-inventory [hidden] {
   display: none !important;
 }
@@ -63,8 +67,9 @@
 .seller-inventory .inventory-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: white;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 10px 30px rgb(20 34 38 / 6%);
 }
 .seller-inventory table {
   table-layout: fixed;
@@ -72,35 +77,48 @@
 }
 .seller-inventory thead th {
   position: static;
-  background: var(--ivory);
-  color: var(--ink-soft);
-  font-weight: 600;
+  background: var(--sage);
+  color: var(--inventory-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 .seller-inventory th,
 .seller-inventory td {
-  padding: 18px 16px;
-  vertical-align: top;
+  padding: 16px 18px;
+  vertical-align: middle;
   border-color: var(--line);
 }
 .seller-inventory thead th:first-child {
-  width: 36%;
+  width: 44%;
 }
 .seller-inventory thead th:nth-child(2) {
-  width: 13%;
+  width: 14%;
 }
 .seller-inventory thead th:nth-child(3) {
-  width: 9%;
+  width: 10%;
 }
 .seller-inventory thead th:nth-child(4) {
-  width: 19%;
+  width: 22%;
 }
 .seller-inventory thead th:last-child {
-  width: 23%;
+  width: 10%;
+  text-align: center;
 }
 .seller-inventory tbody th {
   position: static;
-  background: white;
+  background: var(--paper);
   font-weight: 500;
+}
+.seller-inventory tbody td {
+  background: var(--paper);
+}
+.seller-inventory tbody tr {
+  transition: background-color 160ms ease;
+}
+.seller-inventory tbody tr:hover > th,
+.seller-inventory tbody tr:hover > td {
+  background: #fafbf8;
 }
 .seller-inventory tbody tr:last-child > * {
   border-bottom: 0;
@@ -145,41 +163,44 @@
   color: #8b3530;
 }
 .seller-inventory .inventory-actions {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px 16px;
-  flex-wrap: wrap;
-}
-.seller-inventory .inventory-edit {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  color: var(--inventory-accent);
-  font-weight: 600;
+  justify-content: center;
+  position: relative;
 }
-.seller-inventory summary {
-  min-height: 44px;
-  padding: 10px 0;
+.seller-inventory .inventory-actions-cell {
+  text-align: center;
+}
+.seller-inventory .action-menu-trigger {
+  font-size: 25px;
+  line-height: 1;
+}
+.seller-inventory .action-menu-options details {
+  width: 100%;
+}
+.seller-inventory .action-menu-options summary {
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 6px;
   color: var(--danger);
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
 }
-.seller-inventory details {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.seller-inventory .action-menu-options summary:hover {
+  background: #f1f3ef;
 }
-.seller-inventory details[open] {
-  flex-basis: 100%;
-}
-.seller-inventory details form {
+.seller-inventory .action-menu-options details form {
   padding: 12px;
   background: #fcf5f4;
   border: 1px solid #ecd4d1;
   border-radius: 8px;
 }
-.seller-inventory details label {
+.seller-inventory .action-menu-options details label {
   margin: 0;
   font-size: 14px;
 }
-.seller-inventory details button {
+.seller-inventory .action-menu-options details button {
   padding: 10px 12px;
   width: 100%;
 }
@@ -258,60 +279,114 @@
   display: block;
   text-align: center;
 }
-.seller-inventory .inventory-delete {
-  background: transparent;
-  border: 0;
-  color: var(--danger);
-  padding: 10px 0;
-  min-height: 44px;
-  font: inherit;
-  text-decoration: underline;
-}
 .seller-inventory .inventory-delete-dialog {
-  width: min(390px, calc(100% - 32px));
-  max-height: calc(100% - 32px);
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 460px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
   overflow: auto;
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
   background: #fff;
   color: var(--ink);
+  box-shadow: 0 24px 70px rgb(18 27 31 / 24%);
 }
 .seller-inventory .inventory-delete-dialog::backdrop {
-  background: rgb(24 29 45 / 45%);
+  background: rgb(24 29 45 / 58%);
+  backdrop-filter: blur(2px);
+}
+.seller-inventory .delete-dialog-heading {
+  padding: 24px 26px 18px;
+  border-bottom: 1px solid #edc7c3;
+  background: linear-gradient(135deg, #fffafa 0%, #f8dedd 100%);
 }
 .seller-inventory .inventory-delete-dialog h2 {
-  margin: 0 0 12px;
-  font: bold 25px/1.2 var(--font-heading);
+  margin: 0;
+  font: bold 26px/1.2 var(--font-heading);
+  color: #7f2929;
 }
-.seller-inventory .inventory-delete-dialog p {
-  font-size: 14px;
-  line-height: 1.4;
+.seller-inventory .delete-dialog-description {
+  margin: 22px 26px 16px;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--ink-soft);
+}
+.seller-inventory .delete-product-summary {
+  display: grid;
+  gap: 4px;
+  margin: 0 26px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--ivory);
+}
+.seller-inventory .delete-product-summary > span {
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 .seller-inventory .delete-product-name {
   overflow-wrap: anywhere;
-  font-weight: 600;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.4;
 }
-.seller-inventory .delete-dialog-actions {
+.seller-inventory .inventory-delete-dialog-actions {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 12px;
-  margin-top: 18px;
+  margin-top: 22px;
+  padding: 18px 26px 24px;
+  border-top: 1px solid var(--line);
 }
-.seller-inventory .delete-dialog-actions button {
+.seller-inventory .inventory-delete-dialog-actions button {
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 10px 18px;
   font-size: 14px;
   font-weight: 700;
 }
-.seller-inventory .delete-dialog-actions .danger {
+.seller-inventory .inventory-delete-dialog-actions .danger {
   background: var(--danger);
   border-color: var(--danger);
   color: #fff;
 }
+.seller-inventory .inventory-delete-dialog-actions .danger:hover {
+  filter: brightness(0.92);
+}
 .seller-inventory .delete-cancel {
-  background: transparent;
-  border-color: transparent;
+  background: #fff;
+  border-color: #929d99;
   color: var(--ink);
+}
+.seller-inventory .delete-cancel:hover {
+  background: #f3f5f2;
+}
+@media (max-width: 500px) {
+  .seller-inventory .inventory-delete-dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 14px;
+  }
+  .seller-inventory .delete-dialog-heading {
+    padding: 20px;
+  }
+  .seller-inventory .delete-dialog-description {
+    margin: 20px 20px 14px;
+  }
+  .seller-inventory .delete-product-summary {
+    margin: 0 20px;
+  }
+  .seller-inventory .inventory-delete-dialog-actions {
+    flex-direction: column-reverse;
+    padding: 18px 20px 20px;
+  }
+  .seller-inventory .inventory-delete-dialog-actions button {
+    width: 100%;
+  }
 }

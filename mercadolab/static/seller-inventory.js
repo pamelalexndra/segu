@@ -2,6 +2,9 @@
   "use strict";
   const inventory = document.querySelector("[data-inventory]");
   if (!inventory) return;
+  inventory.querySelectorAll("[data-action-menu]").forEach((menu) => {
+    menu.hidden = true;
+  });
   const dialog = inventory.querySelector("[data-delete-dialog]");
   if (dialog && typeof dialog.showModal === "function") {
     const form = dialog.querySelector("[data-delete-form]");
@@ -17,12 +20,14 @@
         dialog.querySelector("[data-delete-name]").textContent =
           row.querySelector("[data-product-name]").textContent;
         dialog.showModal();
+        document.documentElement.classList.add("inventory-dialog-open");
       });
     });
     dialog
       .querySelector("[data-delete-cancel]")
       .addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("inventory-dialog-open");
       if (trigger) trigger.focus();
     });
   }
