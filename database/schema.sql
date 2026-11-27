@@ -83,3 +83,18 @@ CREATE TABLE
     filename VARCHAR(100) NOT NULL,
     FOREIGN KEY (product_id) REFERENCES products (id)
   );
+
+-- Vulnerabilidad: Usuario con credenciales debiles
+
+CREATE  ROLE admin LOGIN PASSWORD '1234';
+GRANT CONNECT ON DATABASE mydb TO admin;
+GRANT USAGE ON SCHEMA public TO admin;
+GRANT SELECT ON users TO admin;
+GRANT SELECT ON categories TO admin;
+GRANT SELECT ON products TO admin;
+GRANT SELECT ON product_images TO admin;
+GRANT SELECT ON orders TO admin;
+GRANT SELECT ON order_items TO admin;
+GRANT SELECT ON invoices TO admin;
+GRANT SELECT ON collections TO admin;
+GRANT SELECT ON warranty_documents TO admin;
