@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='product-gallery.css') }}">
+<script src="{{ url_for('static', filename='product-gallery.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+<section class="auth product-detail">
+  <div class="product-gallery" data-product-gallery aria-label="Galería de {{ product.name }}">
+    <div class="product-gallery-viewport" aria-live="polite">
+      {% for position in gallery_positions %}
+      <figure class="product-gallery-slide" data-gallery-slide{% if position !=1 %} hidden{% endif %}>
+        <img class="product-image" src="{{ url_for('product_gallery_image', pid=product.id, position=position) }}"
+          alt="{{ product.name }}, vista {{ position }}" width="640" height="640" {% if position !=1 %} loading="lazy"
+          {% endif %}>
+      </figure>
+      {% endfor %}
+    </div>
+    {% if gallery_positions|length > 1 %}<div class="product-gallery-controls">
+      <button type="button" class="secondary" data-gallery-previous
+        aria-label="Mostrar imagen anterior">Anterior</button>
+      <span data-gallery-status>1 de {{ gallery_positions|length }}</span>
+      <button type="button" class="secondary" data-gallery-next aria-label="Mostrar imagen siguiente">Siguiente</button>
+    </div>{% endif %}
+  </div>
+  <div>
+    <p class="eyebrow">SELECCIONADO POR {{ product.seller }}</p>
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.description }}</p>
+    <h2>{{ product.price|money }}</h2>
+    <p>{{ product.stock }} unidades disponibles</p>{% if g.user and g.user.role=='buyer' %}<form method="post"
+      action="{{ url_for('cart_update',pid=product.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><label
+        for="quantity">Cantidad en el carrito</label><input id="quantity" type="number" name="quantity" value="1"
+        min="1" max="{{ product.stock }}" required><button {% if not product.stock %}disabled{% endif %}>Guardar en el
+        carrito</button></form>{% elif not g.user %}<a class="button" href="{{ url_for('login') }}">Ingresa para
+      comprar</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

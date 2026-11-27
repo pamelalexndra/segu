@@ -1,0 +1,39 @@
+
+services:
+  web:
+    build: .
+    image: mercado_lab:latest
+    container_name: mercado_lab_app
+    ports:
+      - "8000:8000"
+    environment:
+      - SECRET_KEY=${SECRET_KEY}
+      - COOKIE_SECURE=${COOKIE_SECURE:-0}
+      - PGHOST=db
+      - PGPORT=5432
+      - PGUSER=${POSTGRES_USER}
+      - PGPASSWORD=${POSTGRES_PASSWORD}
+      - PGDATABASE=${POSTGRES_DB}
+    depends_on:
+      - db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  db:
+    image: postgres:latest
+    container_name: postgres_db
+    # VULN-PG-01 (puerto abierto innecesario): PostgreSQL publicado a todas las interfaces del host.
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d
+    restart: unless-stopped

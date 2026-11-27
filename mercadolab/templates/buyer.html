@@ -1,0 +1,38 @@
+{% extends 'base.html' %}{% block content %}<p class="eyebrow">MI COLECCIÓN</p>
+<h1>Tu espacio de hallazgos</h1>
+<section class="panel">
+  <h2>Carrito</h2>{% if error %}<p role="alert">{{ error }}</p>{% endif %}{% for item in items %}<article
+    class="cart-row">
+    <img class="cart-product-image" src="{{ url_for('product_image', pid=item.id) }}" alt="Imagen de {{ item.name }}" loading="lazy">
+    <div class="cart-product-details">
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.price|money }} por unidad</p>
+    </div>
+    <div class="cart-item-controls">
+      <form class="cart-quantity-form" method="post" action="{{ url_for('cart_update',pid=item.id) }}">
+        <input type="hidden" name="csrf" value="{{ csrf() }}">
+        <label for="quantity-{{ item.id }}">Cantidad</label>
+        <input id="quantity-{{ item.id }}" type="number" name="quantity" value="{{ item.quantity }}" min="1" max="999" required aria-label="Cantidad de {{ item.name }}" onchange="this.form.requestSubmit()">
+      </form>
+      <form class="cart-remove-form" method="post" action="{{ url_for('cart_update',pid=item.id) }}">
+        <input type="hidden" name="csrf" value="{{ csrf() }}">
+        <input type="hidden" name="quantity" value="0">
+        <button type="submit" class="cart-remove-button" aria-label="Eliminar {{ item.name }} del carrito" title="Eliminar del carrito">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg>
+        </button>
+      </form>
+    </div>
+    <strong class="cart-item-subtotal">{{ item.subtotal|money }}</strong>
+  </article>{% else %}<p>Tu carrito está esperando su primer hallazgo.</p>{% endfor %}<h3>Total: {{ total|money }}</h3>
+  <form method="post" action="{{ url_for('checkout') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button
+      {% if not items %}disabled{% endif %}>Confirmar compra ficticia</button>
+    <p>No se realizan cargos ni pagos reales.</p>
+  </form>
+  <form method="post" action="{{ url_for('cart_clear') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button
+      class="secondary">Vaciar carrito</button></form>
+</section>
+<section>
+  <h2>Historial de compras</h2>{% for order in orders %}<p><a
+      href="{{ url_for('invoice',iid=order.invoice_id) }}">Factura #{{ order.invoice_id }} · {{ order.created_at }} · {{
+      order.total|money }}</a></p>{% else %}<p>Aquí aparecerán tus próximas compras.</p>{% endfor %}
+</section>{% endblock %}
