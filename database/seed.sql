@@ -64,10 +64,7 @@ INSERT INTO "products" ("id", "seller_id", "category_id", "name", "description",
 
 SELECT setval(pg_get_serial_sequence('products', 'id'), (SELECT MAX(id) FROM "products"), TRUE);
 
--- product_images: 1 fila(s)
-INSERT INTO "product_images" ("id", "product_id", "filename") VALUES (1, 1, '3052f137c9ec791902f5205f050635808ecb9891.png') ON CONFLICT DO NOTHING;
-
-SELECT setval(pg_get_serial_sequence('product_images', 'id'), (SELECT MAX(id) FROM "product_images"), TRUE);
+-- product_images: sin imagenes sembradas; los productos usan la ilustracion generada por la app.
 
 -- orders: 1 fila(s)
 INSERT INTO "orders" ("id", "buyer_id", "total", "created_at") VALUES (1, 1, 28.99, '2026-11-11T13:49:06.977161-06:00') ON CONFLICT DO NOTHING;
