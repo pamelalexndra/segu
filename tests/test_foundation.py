@@ -96,7 +96,8 @@ def test_postgresql_integrity_maps_to_conflict(client, monkeypatch):
             csrf=csrf(client),
             name="Ana",
             email="ana@demo.invalid",
-            password="password-demo-123",
+            password="Password-demo-123!",
+            confirm_password="Password-demo-123!",
         ),
     )
     assert response.status_code == 409

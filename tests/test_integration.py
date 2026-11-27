@@ -205,7 +205,7 @@ def test_real_registration_and_role_boundaries(db_app):
     """Only touches newly generated fixture accounts; no destructive reset."""
     suffix = uuid.uuid4().hex
     emails = [f"{role}-{suffix}@demo.invalid" for role in ("buyer", "seller", "admin")]
-    password = "fixture-password-123"
+    password = "Fixture-password-123!"
     try:
         client = db_app.test_client()
         client.get("/register")
@@ -218,6 +218,7 @@ def test_real_registration_and_role_boundaries(db_app):
                 name="Fixture buyer",
                 email=emails[0],
                 password=password,
+                confirm_password=password,
                 role="admin",
             ),
         )
