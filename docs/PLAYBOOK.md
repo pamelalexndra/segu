@@ -125,11 +125,27 @@ formulario falso:
 <img src=x onerror="s=document.createElement('script');s.src='/static/xss-captura.js';document.body.append(s)">
 ```
 
+### Cómo obtiene el atacante el acceso de vendedor (cadena con VULN-PG-01)
+
+Solo un vendedor o un admin puede poner el nombre de un producto, así que el
+ataque necesita una cuenta de vendedor. En esta app hay dos caminos, ambos
+triviales a propósito:
+
+- **Credencial débil documentada:** la cuenta de vendedor demo es
+  `seller@demo.invalid` con la contraseña `vendedor123`.
+- **Encadenando VULN-PG-01:** con el PostgreSQL expuesto (`admin` / `1234`) se
+  lee la tabla `users` y se obtiene el `password_hash` del vendedor; al ser una
+  contraseña débil, se rompe con un diccionario (`hashcat`/`john` con `rockyou`).
+
+Así las dos vulnerabilidades se conectan: la exposición de PostgreSQL entrega el
+acceso que la inyección XSS necesita.
+
 ### Pasos de explotación (con evidencia)
 
 **1. El vendedor (atacante) crea un producto cuyo nombre es el payload.**
 
-Inicia sesión como vendedor y abre *Nuevo producto*.
+Inicia sesión como vendedor (`seller@demo.invalid` / `vendedor123`) y abre
+*Nuevo producto*.
 
 ![Login del vendedor](capturas/01-login-vendedor.png)
 

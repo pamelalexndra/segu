@@ -5,7 +5,9 @@ BEGIN;
 -- users: 3 fila(s)
 INSERT INTO "users" ("id", "name", "email", "password_hash", "role", "active") VALUES
   (1, 'Ana Coleccionista', 'buyer@demo.invalid', 'scrypt:32768:8:1$PyMEoMb7c1penhlk$8a6e06ca9115ed107a5bc4804e2a8857060635ecc0d148522e3bd3496f0bb377861ab5db93e94b4007944ced60711b0224df65d2197b73ae69f9ed48cd5b642c', 'buyer', TRUE),
-  (2, 'Estudio Norte', 'seller@demo.invalid', 'scrypt:32768:8:1$9NUYzMUSQG9zjFDz$61088bf87ecdb4e6c5ab431da30a9c3e4a735029db388079ed2903870409463a25bea91ae19cdfa10cfb3cd4f32a7095c2ccb3cd6cf950eaf6390fb1344c6bca', 'seller', TRUE),
+  -- VULN-XSS-01 (precondicion): el vendedor tiene una contrasena debil y trivial ('vendedor123')
+  -- para que el equipo atacante pueda entrar, crear el producto malicioso y plantar el XSS.
+  (2, 'Estudio Norte', 'seller@demo.invalid', 'scrypt:32768:8:1$J1N1CgigLNTSifP4$fc8bd7616a09da9d4c19ef473c404198c7ce22b61e62538b863e39fa0a26d1850869024f4b22fe5ffc96eceee3bb4a393649969eaf564cbf5c454196497d1f05', 'seller', TRUE),
   (3, 'Administración', 'admin@demo.invalid', 'scrypt:32768:8:1$7TLZRz12viLf8NFD$f4020517f41555abba55460c3378fd40804db8ff27496daac4fabfc8ca5bf51bce6a27da3a8eccfee5e819f93174250ced5ce45a142d339b6ed1c5e1ccbd0108', 'admin', TRUE) ON CONFLICT DO NOTHING;
 
 SELECT setval(pg_get_serial_sequence('users', 'id'), (SELECT MAX(id) FROM "users"), TRUE);

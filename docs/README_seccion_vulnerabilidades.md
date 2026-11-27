@@ -1,6 +1,6 @@
 ## Vulnerabilidades implementadas
 
-Este proyecto incluye dos vulnerabilidades controladas, una a nivel de código y otra a nivel de servidor, según la lista aprobada por el docente. Ambas son deliberadas, están documentadas en el código con su identificador y se pueden reproducir en el laboratorio. No deben aparecer en la versión estable de `develop`; viven en la rama `vulnerabilidades-final`.
+Este proyecto incluye dos vulnerabilidades controladas, una a nivel de código y otra a nivel de servidor, según la lista aprobada por el docente. Ambas son deliberadas, están documentadas en el código con su identificador y se pueden reproducir en el laboratorio. Son parte de la entrega final y están integradas en `develop` y `main`.
 
 ### VULN-XSS-01: XSS almacenado en la factura del comprador
 
@@ -11,8 +11,9 @@ Este proyecto incluye dos vulnerabilidades controladas, una a nivel de código y
   - `mercadolab/__init__.py`, rutas `/__lab/captura` y `/__lab/capturas`, que reciben y muestran lo capturado (solo para el laboratorio).
   - `mercadolab/static/xss-captura.js`, script que dibuja el formulario falso.
 - **Cómo se introdujo:** el nombre del artículo se muestra con el filtro `|safe`, que desactiva el escape automático de Jinja. El nombre llega desde `products.name` (validado solo por longitud en `mercadolab/products.py`), se copia en `order_items.name` al confirmar la compra en `mercadolab/buyer.py` y se renderiza sin escapar en la factura. La política CSP se relajó para permitir scripts en línea. El resto de la aplicación (catálogo, panel y perfil) sigue escapando el contenido.
+- **Acceso necesario (precondición):** solo un vendedor o un admin puede poner el nombre de un producto, así que el ataque necesita una cuenta de vendedor. Para que sea alcanzable, la cuenta de vendedor demo tiene una **contraseña débil y trivial**: `seller@demo.invalid` / `vendedor123`. Además, este acceso se puede obtener **encadenando VULN-PG-01**: leyendo la tabla `users` por el PostgreSQL expuesto se obtiene el `password_hash` del vendedor, que al ser una contraseña débil se rompe con un diccionario.
 - **Explotación:**
-  1. Iniciar sesión como vendedor y crear un producto cuyo nombre contenga HTML activo. El nombre debe cargar el script del laboratorio:
+  1. Iniciar sesión como vendedor (`seller@demo.invalid` / `vendedor123`) y crear un producto cuyo nombre contenga HTML activo. El nombre debe cargar el script del laboratorio:
      ```
      <img src=x onerror="s=document.createElement('script');s.src='/static/xss-captura.js';document.body.append(s)">
      ```
